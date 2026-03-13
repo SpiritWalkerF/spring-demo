@@ -1,0 +1,10 @@
+mybatis-plus:
+  # 指定 Mapper XML 文件位置
+  mapper-locations: classpath*:/mapper/**/*.xml
+  # 指定实体类包路径
+  type-aliases-package: com.example.demo.entity
+  configuration:
+    # 开启驼峰命名转换
+    map-underscore-to-camel-case: true
+    # 开启日志打印 SQL
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl

@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//c/Users/FanYu/.claude/**)",
+      "Bash(dir \"C:\\\\Users\\\\FanYu\\\\.claude\\\\rules\")",
+      "Bash(for f:*)",
+      "Bash(do echo:*)",
+      "Read(//d/02.Code/909Code/spring-demo/**)",
+      "Bash(done)",
+      "Bash(powershell -Command \"Get-Content ''C:\\\\Users\\\\FanYu\\\\.claude\\\\ruels\\\\全闪-Java 语言编码规范 V1.8.md'' -Raw\")",
+      "Bash(powershell -Command \"Get-ChildItem ''C:\\\\Users\\\\FanYu\\\\.claude\\\\ruels\\\\'' | Select-Object Name\")"
+    ]
+  }
+}

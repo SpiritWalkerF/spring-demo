@@ -1,0 +1,1769 @@
+## 曙光信息产业（北京）有限公司
+
+## 存储产品事业部
+
+## JAVA 语言编码规范 V1.8
+
+| 文件编号： |   |
+|---|---|---|
+| 文档状态： □ 草稿 □ 正式发布 □ 正在修改 | 文档编号： |   |
+|   | 密 级： | □ 普通 □ 商密 |
+|   | 编 写： | 伍杨洋 |
+|   | 审 核： |   |
+|   | 审 批： |   |
+|   | 文档受控状态： | □ 受控 □ 作废保留 |
+
+
+**修订历史**
+
+| 修订前版本 | 修订内容 | 完成日期 | 修订人 | 修订后版本 |
+|---|---|---|---|---|
+| - | 增加若干规范用例 | 2023.02.20 | 伍杨洋 | V1.0 |
+| V1.0 | 增加 Restful 接口规范用例 | 2023.03.28 | 伍杨洋 | V1.1 |
+| V1.1 | 增加代码优化常用技巧和常用类命名技巧 | 2023.05.18 | 伍杨洋 | V1.2 |
+| V1.2 | 增加业务规范要求 2 项 | 2023.06.15 | 伍杨洋 | V1.3 |
+| V1.3 | 增加 Job 开发规范和国际化规范 | 2023.08.10 | 伍杨洋 | V1.4 |
+| V1.4 | 增加规范示例代码 文档标号、格式调整 | 2023.08.14 | 伍杨洋 | V1.5 |
+| V1.5 | 增加 properties 和 pom 文件编写规范、格式调整 | 2023.11.09 | 伍杨洋 | V1.6 |
+| V 1.6 | 增加 NPE 空指针规范；集合操作规范 | 2 023.12.06 | 伍杨洋 | V 1.7 |
+| V 1.7 | 增加业务异常和错误枚举定义的要求； VO 、 BO 、 PO 、 DTO 、 Pojo 等领域模型的规范要求 。个别建议规范调整为强制 | 2 024.0 3 . 8 | 伍杨洋 | V 1.8 |
+
+
+注： " 草稿 " 状态的文档版本为 0.Y.Z ， Y≥0 ， Z>0 ， Y 、 Z 的数值不断累加；
+
+" 正式发布 " 状态的文档版本为 X.Y ， X≥1 ， Y≥0 ，且 X 、 Y 值不断累加；
+
+" 正在修改 " 状态的文档指对 " 正式发布 " 后的文档进行修改，文档版本为 X.Y.Z ，其中 X.Y 同修改之前的文档版本号， Z>0 ， Z 的数值不断累加。
+
+**目录**
+
+**TOC \o "1-3" \h \z \u 修订历史 PAGEREF _Toc160800124 \h 2**
+
+# 1 Java 规范要求 PAGEREF _Toc160800125 \h 6
+
+## 1.1 敏感词限制 PAGEREF _Toc160800126 \h 6
+
+## 1.2 代码注释模板 PAGEREF _Toc160800127 \h 6
+
+## 1.3 代码格式化模板 PAGEREF _Toc160800128 \h 6
+
+## 1.4 代码规范检测工具 PAGEREF _Toc160800129 \h 6
+
+## 1.5 代码质量检测工具 PAGEREF _Toc160800130 \h 7
+
+## 1.6 规范示例 PAGEREF _Toc160800131 \h 7
+
+# 2 基础编码规范 PAGEREF _Toc160800132 \h 7
+
+## 2.1 命名风格 PAGEREF _Toc160800133 \h 7
+
+## 2.2 注释规范 PAGEREF _Toc160800134 \h 11
+
+## 2.3 代码格式 PAGEREF _Toc160800135 \h 14
+
+## 2.4 各层方法定义 PAGEREF _Toc160800136 \h 19
+
+## 2.5 各层类定义 PAGEREF _Toc160800137 \h 19
+
+## 2.6 方法和成员变量作用域 PAGEREF _Toc160800138 \h 20
+
+## 2.7 常量定义 PAGEREF _Toc160800139 \h 20
+
+## 2.8 实体类和包装类 PAGEREF _Toc160800140 \h 22
+
+## 2.9 领域分层模型 PAGEREF _Toc160800141 \h 23
+
+## 2.10 OOP 规约 PAGEREF _Toc160800142 \h 24
+
+## 2.11 工具类封装 PAGEREF _Toc160800143 \h 25
+
+## 2.12 集合操作 PAGEREF _Toc160800144 \h 25
+
+## 2.13 构造方法禁止操作 PAGEREF _Toc160800145 \h 27
+
+## 2.14 代码段位置 PAGEREF _Toc160800146 \h 27
+
+## 2.15 Bean 复制 PAGEREF _Toc160800147 \h 28
+
+## 2.16 代码重复抽象 PAGEREF _Toc160800148 \h 28
+
+## 2.17 避免过度使用继承 PAGEREF _Toc160800149 \h 28
+
+## 2.18 避免随意使用 stream 流 PAGEREF _Toc160800150 \h 28
+
+## 2.19 函数嵌套深度 PAGEREF _Toc160800151 \h 29
+
+## 2.20 控制语句 PAGEREF _Toc160800152 \h 29
+
+## 2.21 NPE 空指针 PAGEREF _Toc160800153 \h 31
+
+## 2.22 异常 PAGEREF _Toc160800154 \h 32
+
+## 2.23 日志 PAGEREF _Toc160800155 \h 33
+
+## 2.24 锁 PAGEREF _Toc160800156 \h 34
+
+# 3 业务编码规范 PAGEREF _Toc160800157 \h 37
+
+## 3.1 VO/BO/PO/DTO/Pojo PAGEREF _Toc160800158 \h 37
+
+## 3.2 Controller 层原则 PAGEREF _Toc160800159 \h 39
+
+## 3.3 Job 和 Biz 层原则 PAGEREF _Toc160800160 \h 40
+
+### 3.3.1 Job 命名规则 PAGEREF _Toc160800161 \h 40
+
+### 3.3.2 Phase 命名规则 PAGEREF _Toc160800162 \h 40
+
+### 3.3.3 Service 职责划分 PAGEREF _Toc160800163 \h 41
+
+### 3.3.4 Job Processor 编写规则 PAGEREF _Toc160800164 \h 42
+
+## 3.4 国际化原则 PAGEREF _Toc160800165 \h 43
+
+### 3.4.1 异常错误国际化 PAGEREF _Toc160800166 \h 43
+
+### 3.4.2 错误详细信息、提示信息国际化 PAGEREF _Toc160800167 \h 44
+
+## 3.5 错误码规范 PAGEREF _Toc160800168 \h 46
+
+## 3.6 properties 和 pom 文件规范 PAGEREF _Toc160800169 \h 47
+
+### 3.6.1 properties 配置文件编写规范 PAGEREF _Toc160800170 \h 47
+
+### 3.6.2 pom.xml 文件编写规范 PAGEREF _Toc160800171 \h 49
+
+## 3.7 其他 PAGEREF _Toc160800172 \h 51
+
+### 3.7.1 Long 类型字段返回前端精度丢失处理 PAGEREF _Toc160800173 \h 51
+
+### 3.7.2 check/validate 、 is/has 方法前缀名区别 PAGEREF _Toc160800174 \h 51
+
+### 3.7.3 方法职责单一、不要有隐藏逻辑 PAGEREF _Toc160800175 \h 52
+
+# 4 Restful 接口规范 PAGEREF _Toc160800176 \h 52
+
+## 4.1 URI 设计原则 PAGEREF _Toc160800177 \h 52
+
+## 4.2 接口版本 ( 待定 ) PAGEREF _Toc160800178 \h 53
+
+## 4.3 规范要求 PAGEREF _Toc160800179 \h 53
+
+# 5 代码优化常用技巧 PAGEREF _Toc160800180 \h 55
+
+### 5.1.1 避免炫技式单行代码 PAGEREF _Toc160800181 \h 55
+
+### 5.1.2 提取通用处理逻辑 PAGEREF _Toc160800182 \h 55
+
+### 5.1.3 基于接口编程提高扩展性 PAGEREF _Toc160800183 \h 56
+
+### 5.1.4 善用设计模式 PAGEREF _Toc160800184 \h 57
+
+### 5.1.5 规范日志打印 PAGEREF _Toc160800185 \h 58
+
+### 5.1.6 异常规范处理 PAGEREF _Toc160800186 \h 60
+
+### 5.1.7 正确使用线程池 PAGEREF _Toc160800187 \h 61
+
+### 5.1.8 统一接口返回值 PAGEREF _Toc160800188 \h 61
+
+# 6 常用类命名技巧 PAGEREF _Toc160800189 \h 63
+
+### 6.1.1 管理类命名 PAGEREF _Toc160800190 \h 63
+
+### 6.1.2 传播类命名 PAGEREF _Toc160800191 \h 64
+
+### 6.1.3 回调类命名 PAGEREF _Toc160800192 \h 64
+
+### 6.1.4 监控类命名 PAGEREF _Toc160800193 \h 65
+
+### 6.1.5 过滤检测类命名 PAGEREF _Toc160800194 \h 65
+
+### 6.1.6 结构类命名 PAGEREF _Toc160800195 \h 66
+
+### 6.1.7 解析类命名 PAGEREF _Toc160800196 \h 66
+
+### 6.1.8 设计模式类命名 PAGEREF _Toc160800197 \h 67
+
+### 6.1.9 其他 PAGEREF _Toc160800198 \h 67
+
+# 7 MySQL 规范 PAGEREF _Toc160800199 \h 69
+
+## 7.1 建表规范 PAGEREF _Toc160800200 \h 69
+
+## 7.2 索引规范 PAGEREF _Toc160800201 \h 69
+
+# 8 附录 PAGEREF _Toc160800202 \h 71
+
+## 8.1 常用变量缩写表 PAGEREF _Toc160800203 \h 71
+
+## 8.2 常用专有名词缩写表 PAGEREF _Toc160800204 \h 73
+
+（业务中请使用缩写，没有缩写再使用全称） PAGEREF _Toc160800205 \h 73
+
+## 8.3 常用中英文对照 PAGEREF _Toc160800206 \h 75
+
+Java 规范 要求
+
+本开发规范以开发者视角，划分为若干个维度，指定如下规范，以一种普遍认可的统一方式一起做事，提升协作效率，降低沟通成本。质量的提升是尽可能少踩坑，杜绝踩重复的坑，切实提升系统稳定性，提高开发效率。
+
+编写的代码不只是自己懂就行，还需要其他人能很轻松的读懂。较好的方式就是：易懂的命名 ( 类 / 方法 / 字段名称等 ) 、详细的注释、优雅的封装和巧妙的使用设计模式等等，通过遵守如下规范，基本能做到代码整洁、易懂和高质量。
+
+敏感词限制
+
+【 强制 】
+
+**项目中不允许出现 sugon 、 starstor 、曙光、全闪 等敏感词。包括但不限于以下位置：**
+
+文件名称、包名称
+
+配置文件名称及内容
+
+代码、注释和日志打印
+
+单元测试
+
+mock 数据
+
+代码注释模板
+
+【 强制 】
+
+参考代码注释说明文档，类注释、方法注释 、实体字段注释按照统一要求写。
+
+参考文档： 《 i dea 配置格式化模板 + 注释说明文档》， 其他注意条例请参考 1.5.1 章节内容。
+
+代码格式化模板
+
+【 强制 】
+
+参考代码格式化配置参考阿里巴巴提供的格式化配置文件。参考 1.1 中参考文档。
+
+在编写完代码后必须使用 Ctrl+Alt+L 对代码进行格式化。
+
+代码规范检测工具
+
+【 强制 】
+
+安装阿里巴巴规约插件进行自检。
+
+提交代码前必须手动执行代码检测，确保无错误提示后再提交代码。
+
+参考连接： https://jingyan.baidu.com/article/75ab0bcb75beced6864db2b1.html
+
+代码质量检测工具
+
+【 强制 】
+
+安装 SonarLint 插件进行代码质量检测。
+
+参考连接： https://blog.csdn.net/baixf/article/details/88534198
+
+代码质量检测工具
+
+规范示例
+
+J ava 基础规范模板：全局 Id 分配代码示例
+
+Crucible ： http://10.20.51.123:8060/cru/CR-908#CFR-52402
+
+基础 编码 规范
+
+命名风格
+
+**【 强制 】类名使用 UpperCamelCase 风格，必须遵从驼峰形式， 首字母必须大写 。**
+
+| 正例 UserServiceImpl 反例 u serServiceImpl 、 User s erviceImpl 、 o bj ConvertUtil |
+|---|
+
+
+**【 强制 】对于一些常见的专有名词，如 TCP 、 CPU 、 IO 、 BO 、 VO 、 DO 、 UUID 等，除 VO 、 BO 、 PO 、 DO 全大写命名外， 其他情况请使用 驼峰式 命名。（可按阿里规约插件会扫描驼峰命名不规范情况做 调整 ）**
+
+| 正例 类： UserVO 、 UserDO 、 SystemIOStream 、 ServerCpu 、 XmlService 、 TcpUdpDeal 方法： getUuid() 反例 类： Server CPU 、 User Vo 、 HTMLDto 、 XML Service 、 TCPUDP Deal 方法： get UUID () |
+|---|
+
+
+**【 强制 】杜绝完全不规范的缩写，避免望文不知意。缩写命名参考 附录 7.1- 常用变量缩写表 。**
+
+| 正例 system 缩写为 sys 、 temporary 缩写为 temp 、 document 缩写为 doc 、 information 缩写为 info 。 反例 condition 缩写为 condi 、 AbstractClass 缩写为 AbsClass 。 此类随意缩写严重降低了代码的可阅读性 |
+|---|
+
+
+**【 强制 】代码中的命名禁止出现 下划线 或 美元符号 。**
+
+| 反例 user _ name 、 _ sys _ info 、 user $ type ； _ name 、 $ name 、 name _ 、 name $ ； |
+|---|
+
+
+【 强制 】抽象类命名使用 Abstract 开头；异常类命名使用 Exception 结尾；测试类命名以它要测试的类的名称开始，以 Test 结尾。
+
+| 正例 AbstractUserInfo 、 BaseException 、 DiskControllerTest |
+|---|
+
+
+**【 强制 】方法名、参数名、成员变量、局部变量都统一使用 lowerCamelCase 风格，必须遵从驼峰形式， 首字母必须小写 。变量名中专有名词，如 DNS 、 CPU 、 IO 等，按照第 2 条规范执行；**
+
+| 正例 方法： getSystemConfig() 、 fingUsernameById() 、 getFileIOStream() 、 getHttpMessage() 变量： systemConfigName 、 userInfo 、 systemCpuType 、 localValue 反例 方法： Delete UserByType() 、 findUserBy ID () 、 getSystem UUID () 变量： server CPU Type 、 U ser n ame 、 user UUID |
+|---|
+
+
+【 强制 】成员变量、局部变量类型为 Map/Set/List/ 数组时 , 变量命名以 Map/Set/List/Arr 结尾。
+
+| 正例 Map<String, Object> userMap = new HashMap<>(); List<User> userList = new ArrayList<>(); Set<User> userSet = new HashSet<>(); String[] usernameArr = {“ 张三 ”,” 李四 ”,” 王五 ”} ； 反例 Map<String, Object> users = new HashMap<>(); List<User> users = new ArrayList<>(); Set<User> users = new HashSet<>(); String[] usernames = {“ 张三 ”,” 李四 ”,” 王五 ”} ； |
+|---|
+
+
+**【 强制 】包名统一使用小写，点分隔符之间有且仅有一个自然语义的英语单词。包名统一使用 单数 形式，但是类名如果有复数含义，类名可以使用复数形式。**
+
+包名不允许采用驼峰命名方式，也不允许采用下划线 “_” 、分隔符 “-” 等。
+
+| 正例 应用工具类包名为 com.star.ms.common.util 、类名为 MessageUtils （此规则参考 spring 的框架结构） 反例 com.star.ms.biz. biz_strategy .service com.star.ms.biz. bizStrategy .service |
+|---|
+
+
+【 强制 】继承避免在子父类的成员变量之间、或者不同代码块的局部变量之间采用完全相同的命名，使可读性降低。
+
+说明：子类、父类成员变量名相同，即使是 public 类型的变量也是能够通过编译，而局部变量在同一方法内的不同代码块中同名也是合法的，但是要避免使用。对于非 setter/getter 的参数名称也要避免与成员变量名称相同
+
+| 反例 public class ConfusingName { public int stock ; // 非 setter/getter 的参数名称，不允许与本类成员变量同名 public void get(String alibaba) { if (condition) { final int money = 666; // ... } for (int i = 0; i < 10; i++) { // 在同一方法体中，不允许与其它代码块中的 money 命名相同 final int money = 15978; // ... } } } class Son extends ConfusingName { // 不允许与父类的成员变量名称相同 public int stock ; } |
+|---|
+
+
+**【 强制 】严禁出现 无意义 的变量名，如 a, b, var1 等。任何自定义编程元素在命名时，使用尽量完整的单词组合来表达。 for 循环中定义的 i 、 j 、 k 除外。**
+
+| 反例 User a = new User(); User a1 = new User(); Disk d = new Disk(); String s = “123”; int var1 = 10; long m = 0; 此外，禁止出现如下情况： User user1 = new User(); User user2 = new User(); User user3 = new User(); 使用数字作为后缀区分变量毫无意义，可阅读性不高。 |
+|---|
+
+
+【 强制 】设计模式需要在接口和类名中体现；如 xxxFactory ， xxxAdapter ， xxxBuilder
+
+【 强制 】函数名为动宾结构 (doSomething) 。
+
+| 正例 openFile() 、 getName() 、 findUndefinedUserType() 反例 file Delete ();undefinedUser Update () |
+|---|
+
+
+**【 强制 】严禁使用单词和拼音混合使用，更不允许直接使用中文的方式错误示例： useJiFen(), hukouNumber() 等。在使用英文单词命名时，尽可能的使用 常见的 、翻译规范的单词，避免使用生僻晦涩的单词。**
+
+| 正例 findUndefinedUserType() 、 getUsernameByLoginTime() 反例 find Udf UseByType() 、 bianLi User Number()[ 遍历 ] ； DaZhePromotion[ 打折 ] |
+|---|
+
+
+**【 强制 】枚举类名带上 Enum 后缀，枚举成员名称需要全大写，单词间用 下划线 隔开。**
+
+| 正例 枚举名字为 ProcessStatusEnum 的成员名称： SUCCESS UNKNOWN_REASON 说明：枚举其实就是特殊的常量类，且构造方法被默认强制是私有 |
+|---|
+
+
+注释规范
+
+**【 强制 】 全闪项目中，要求： 注释 覆 盖率不少于 4 0 % 。**
+
+【 强制 】本规范中支持三种注释类型：
+
+**行注释 ：对某一行代码进行注释。以 “//”+ 空格开头**
+
+**块注释 ：对某逻辑块或某行代码的实现进行详细的说明，主要用于说明实现细节和逻辑，以提升其可读性，比如，对于复杂的算法，尤其是算术算法，需要对计算公式进行详细的说明和论证。该注释以 “/*” 开头且以 “*/” 结尾，开头结尾均独一行。**
+
+**头注释 ：主要用于文件头部、方法头部和属性头部的说明，通常以 “/**” 开头且以 “*/” 结尾，其注释内部可以采用 html 标签或 java doc 标签。此类注释用于说明实现目标、方法用法等信息。**
+
+**【 强制 】类、类属性、类方法的注释必须使用 Javadoc 规范，使用 /** 内容 */ 格式，不得使用 // xxx 方式。在 IDEA 中设置统一的 注释模板 ( 参考 1.1 规范模板 ) ，不许自行修改注释模板内容。**
+
+**【 强制 】方法内部单行注释，在被注释语句上方另起一行，使用 “//” 注释， “//” 和内容之 间留一个空格。 禁止采用尾注释 ，尾注释可读性差，容易被忽略。**
+
+| 正例 // 这是示例注释，请注意在双斜线之后有一个空格 String commentStr = new String() 反例 String commentStr = new String() // 请不要使用尾注释 |
+|---|
+
+
+【 强制 】方法内部多行注释使用 /* */ 注释，注意与代码对齐。
+
+| 正例 public void handler(){ /* * 这是该段代码的功能描述，如果描述内容过多需要多行显示， * 请不要使用 “//” 注释 */ User user = userHander.doSomething(); } 反例 public void handler(){ // 这是该段代码的功能描述，如果描述内容过多需要多行显示， // 请不要使用 “//” 注释 User user = userHandler.doSomething(); } |
+|---|
+
+
+**【 强制 】 复杂业务逻辑 ( 调用自定义方法超过 2 个的 ) 必须写注释；状态值判断必须写注释 ； for ， while , if, else 等复杂逻辑处必须写注释。**
+
+【 强制 】方法内部代码逻辑块之间需要加空格，不要出现连续多个空格情况。
+
+说明：不同逻辑、不同语义、不同业务的代码之间插入一个空行分隔开来以提升可读性。任何情形，没有必要插入多个空行进行隔开。
+
+【 强制 】 类、接口 、方法 必须加注释，详细描述其功能特性，描述内容不能过于简单，如 “ 用户 Controller 类 ” 、 “ 系统 Dao 接口 ” 、“事件处理状态流转” 等无意义的描述；
+
+| 正例 /** * <li> 处理用户对盘的操作盘导致的 运行状态、健康状态的变化 </li> * <li> 1. 用户将盘加回存储池 </li> * <li> 2. 用户将外部盘加入系统 </li> * <li> 3. 用户删除空闲盘 </li> * <li> 4. 移除存储池中的 zombie 盘 </li> * <li> 5. 故障盘第三方修复后强制上线 </li> * @param diskMsg * @param diskBo * @return void * @author wyy1 * @date 2023/08/05 14:29 */ private void handleDiskOpsToUpdateStatus(MsDiskMsgEnum diskMsg, DiskBO diskBo) { // 孤立状态的盘加回存储池消息，修改物理状态，健康状态和运行状态 if (MsDiskMsgEnum.MSG_JOIN_BACK.equals(diskMsg)) { ... } } |
+|---|
+
+
+**【 强制 】 常量、实体字段必须加注释，采用 块注释 /* */ ，不要使用 “//” 单行注释**
+
+| 正例 public Class User { /* * 字段描述，请不要使用 “//” 注释 */ int status; } |
+|---|
+
+
+**【 强制 】 “//” 单行注释需要注意， “//” 与注释内容 必须空一格 。**
+
+**【 强制 】 不要使用英文注释 ，专有名词与关键字保持英文原文即可。统一使用中文注释提高可读性。**
+
+【 强制 】 及时清理不再使用的代码段或配置信息。
+
+**说明：对于暂时被注释掉，后续可能恢复使用的代码片断，在注释代码上方，统一规定使用 三个斜杠 (///) 来说明注释掉代码的理由、注释人、时间。对于注释掉不再使用的代码，必须删掉。**
+
+| 正例 public static void hello() { /// 注释原因：业务方通知活动暂停 by wyy 2020/06/11 // Business business = new Business(); // business.active(); System.out.println("it's finished"); } |
+|---|
+
+
+**【 强制 】 TODO 注释 信息要 完整 ， 包括 描述 清晰 的原因、作者、时间 。这样写的好处是能很容易地知道代码临时这样写的原因，以及是谁在什么时候写的。也便于后续提醒作者做修改。**
+
+| 正例 public void init(Object requestData){ /* * TODO 目前级联 jobde id 需要在子 job 中使用，当前子 job 不能获取到级联 jobId * 故需要 set 到 contentData 中，后续 job 框架会提供统一方法。 * by wuyy 2024.02.27 */ setContentData(LunConstants.JOB_CONTEXT, getId()); }} |
+|---|
+
+
+代码格式
+
+【 强制 】左小括号和右边相邻字符之间不出现空格；右小括号和左边相邻字符之间也不出现空格；而左大括号前需要加空格。详见第 6 条下方正例提示。
+
+| 反例 if ( 空格 a == b 空格 ) |
+|---|
+
+
+【 强制 】 代码中所有的大括号都不要省略，即使是简单的业务代码也不要省略。
+
+| 正例 if (a == b) { a=a+1; } 反例 if (a == b) a=a+1; |
+|---|
+
+
+【 强制 】如果是大括号内为空，则简洁地写成 {} 即可，大括号中间无需换行和空格；如果是非空代码块则：
+
+左大括号前不换行。
+
+左大括号后换行。
+
+右大括号前换行。
+
+右大括号后还有 else 等代码则不换行；表示终止的右大括号后必须换行。
+
+| 正例 Public Class User { if (userStatus == Constant.USER_LOGOUT) { doSomething(); }else { doAnother(); } } 反例 Public Class User { ① if (userStatus == Constant.USER_LOGOUT) { ① Boolean isLogin = false; doSomething(); } else doAnother(); ② } 注： 开始大括号不允许换行； if else 代码内容必须使用 {} 括起来。 |
+|---|
+
+
+**【 强制 】变量定义时，不要出现一行定义多个变量，必须 分行定义 。**
+
+| 正例 int i = 1; int j = 2; int k = 3; 反例 int i = 1, j = 2, k = 3 ; |
+|---|
+
+
+【 强制 】在进行类型强制转换时，右括号与强制转换值之间不需要任何空格隔开
+
+| 反例 long i = 1L; int j = (int) 空格 i; |
+|---|
+
+
+【 强制 】变量和符号之间请使用一个空格隔开。
+
+if/for/while/switch/do 等保留字与括号之间都必须加空格。
+
+任何二目、三目运算符的左右两边都需要加一个空格。
+
+| 正例 for （ int i = 1; i < 100; i++ ） { int j = i; if(j == 99 && userList.get(j) != null){ doSomething(); } } 反例 for （ int i=1;i<100; i++ ） { int j=i; if(j==99 && userList.get(j)!=null){ doSomething(); } } 注意：分号 “;” 后面如果跟逻辑代码，必须空一格书写 |
+|---|
+
+
+**【 强制 】采用 4 个空格缩进， 禁止使用 tab 字符。**
+
+说明 : 如果使用 tab 缩进，必须设置 1 个 tab 为 4 个空格。 (IDEA 设置 tab 为 4 个空格时，请勿勾选 Use tab character, 然后 indent 设置为 4 ，代表按一个 tab 为 4 个空格，并且自动整理格式也是 4 个空格一缩进 ) 。
+
+| 正例 public static void main(String[] args) { // 缩进 4 个空格 String say = "hello"; // 运算符的左右必须有一个空格 int flag = 0; // 关键词 if 与括号之间必须有一个空格，括号内的 f 与左括号， 0 与右括号不需要空格 if (flag == 0) { System.out.println(say); } // 左大括号前加空格且不换行；左大括号后换行 if (flag == 1) { System.out.println("world"); // 右大括号前换行，右大括号后有 else ，不用换行 } else { System.out.println("ok"); // 在右大括号后直接结束，则必须换行 } } |
+|---|
+
+
+**【 强制 】单行代码量尽量少于 90 个字符， 严禁超过 120 个 字符 。超出需要换行，换行 时遵循如下原则：**
+
+第二行相对第一行缩进 4 个空格，从第三行开始，不再继续缩进，参考示例。
+
+运算符与下文一起换行。
+
+方法调用的点符号与下文一起换行。
+
+方法调用中的多个参数需要换行时，在逗号后进行。
+
+在括号前不要换行，见反例。
+
+| 正例 StringBuilder sb = new StringBuilder(); // 超过 120 个字符的情况下，换行缩进 4 个空格，并且方法前的点号一起换行 sb.append("zi").append("xin")... .append("huang")... .append("huang")... .append("huang"); 反例 StringBuilder sb = new StringBuilder(); // 超过 120 个字符的情况下，不要在括号前换行 sb.append("you").append("are")...append ("lucky") ; // 参数很多的方法调用可能超过 120 个字符，逗号后才是换行处 method(args1, args2, args3, ... , argsX ); |
+|---|
+
+
+**【 强制 】 方法中逻辑不同的代码块之间使用一个空行隔开 ，空行可以用于分隔不同的代码块，使代码更加易读。 切记：不要出现大片连续的代码， 不仅降低可读性，同时对代码的维护也带来麻烦。**
+
+| List<StorPoolBO> storPoolList = (List<StorPoolBO>) storPoolResource.getAll(); -- 空 1 行 -- // 1. 如果当前不存在存储池，返回 0 if (CollectionUtils.isEmpty(storPoolList)) { return MIN_STORPOOL_ID; } -- 空 1 行 -- // 2. 从 0-7 中找到最小未被使用的 id 返回 Set<Short> storPoolIdSet = storPoolList.stream().map(StorPoolBO::getId).collect(Collectors.toSet()); for (short i = MIN_STORPOOL_ID; i <= MAX_STORPOOL_COUNT; i++) { if (!storPoolIdSet.contains(i)) { return i; } } -- 空 1 行 -- // 3. 如果存储池数量已经达到上限，提示不能创建 throw new BizException(STORPOOL_COUNT_REACH_UPPER_LIMIT); |
+|---|
+
+
+各层方法定义
+
+【 强制 】常用方法命名规约：
+
+| 功能 | 前缀 | 示例 |
+|---|---|---|
+| 获取单个对象 | get | getUserById( ) |
+| 获取多个对象 | list | listUserByType( ) |
+| 获取统计值 | count | countUser( ) |
+| 插入 / 增加 | save/create/add | saveUser( ) |
+| 删除 | delete | deleteUserById( ) |
+| 修改 | update | updateUserById( ) |
+| 批量操作 | batch | batchUpdateUser( ) |
+
+
+各层类定义
+
+【 强制 】 类命名规范按照 1.5.1 要求执行，其中约定命名规则如下： ( 详细参见第 4 章 - 常用类命名技巧 )
+
+| 分类 | 后缀 | 示例 |
+|---|---|---|
+| 业务层接类 | Service | UserService |
+| 工具类 | Utils | CommonUtils |
+| 常量类 | Constants | CommonConstants |
+| 配置类 | Config | TomcatConfig |
+| 异常类 | Exception | BaseException |
+| 测试类 | Test | UserTest |
+| 抽象类 | Abstract/Base | AbstractUserHandler |
+| 管理类 | Manager | ContactsManager |
+| 适配器类 | Adapter | JobAdapter |
+| 监听器类 | Listener | ContextStartListener |
+| 工厂类 | Factory | DiskFactory |
+| 单例类 | Singleton | UserSingleton |
+| 处理类 ( 强调选择过程，钩子类 ) | Handler | DiskHandler |
+| 处理类 ( 直接处理 ) | Processor | AlarmProcessor |
+| 建造器 | Builder | DiskBuilder |
+| 解析类 | Parser | MyJsonParser |
+| 请求视图类 | VO | StorPoolInfoVO |
+| 响应视图类 | ResultVO | StorPoolInfoResultVO |
+| 普通 Pojo 类 | Info | UserInfo |
+
+
+方法和成员变量作用域
+
+【 强制 】 在定义方法或成员变量时，请区分 public 、 private 、 protect 作用域，禁止一概使用 public 。
+
+public ：表明该成员变量或者方法是对所有类或者对象都是可见的 , 所有类或者对象都可以直接访问。
+
+private ：表明该成员变量或者方法是私有的，只有当前类对其具有访问权限 , 除此之外其他类或者对象都没有访问权限，子类也没有访问权限。
+
+protected ：表明成员变量或者方法对类自身，与同在一个包中的其他类可见，其他包下的类不可访问 , 除非是他的子类。
+
+default ：表明该成员变量或者方法只有自己和其位于同一个包的内可见，其他包内的类不能访问，即便是它的子类。
+
+常量定义
+
+**【 强制 】常量名 / 枚举 全大写 ， 下划线 分割，力求语义表达完整清楚，不要嫌名字长，但常量名称最长 不要超过 30 个字符 。**
+
+| 正例 MAX_STOCK_COUNT 、 CACHE_EXPIRED_TIME 反例 MAX_COUNT 、 EXPIRED_TIME |
+|---|
+
+
+**【 强制 】不允许任何 魔法值 ( 即未经定义的常量 ) 直接出现在代码中， 减少直接使用奇怪的立即数 ， 需要定义为常量或参数。**
+
+注意：对于 0 ， 1 这种如果无业务含义仅仅是数学含义的值，可不定义常量 。 如果 0 ， 1 代表某种业务含义，定义常量是有必要的。比如 0 表示无效的存储池 id ，应该定义常量 INVALID _STORPOOL_ID 。
+
+| 反例 if(userStatus == 3 ){ doSomething(); } String filePath = “http://localhost:8080” + “/” + relative Path; String key = "Id#ps3_" + diskId; cache.put(key, value); // 本例中定义了缓存的 key ，缓存提取时使用了 Id#ps3 来提取，少了下划线，导致故障。 f or (int i = Constants.Zero ; i<size; i++;){ 无需使用 Constants.Zero 代替 0 ，直接使用 i =0 // doSomething; } l ist.get( Constants.Zero ); 无需使用 Constants.Zero 代替 0 ，直接使用 i =0 |
+|---|
+
+
+**【 强制 】不要使用一个常量类维护所有常量，要 按常量功能进行归类 ，分开维护。大而全的常量类，杂乱无章，使用查找功能才能定位到修改的常量，不利于理解，也不利于维护。**
+
+| 正例 缓存相关常量放在类 CacheConstant 下； 系统配置相关常量放在类 ConfigConstant 下； 全局公共常量放在类 CommonConstant 下。 |
+|---|
+
+
+【 强制 】 枚举常量：使用全大写，多个单词之间下划线隔开，如：
+
+| 正例 public enum DiskEnum{ OFFLINE(0), ONLINE(1), UGOOD(2), UBAD(3); } |
+|---|
+
+
+**【 强制 】 如果变量值仅 在一个固定范围内 变化，则用 enum 类型来定义。**
+
+说明：如果存在名称之外的延伸属性应使用 enum 类型，下面正例中的数字就是延伸信息，表示一年中的第几个季节。
+
+| 正例 public enum SeasonEnum { SPRING(1), SUMMER(2), AUTUMN(3), WINTER(4); private int seq; SeasonEnum(int seq) { this.seq = seq; } public int getSeq() { return seq; } } |
+|---|
+
+
+实体类和包装类
+
+**【 强制 】 所有的 POJO 类属性必须使用包装数据类型 ，但需要注意对 空值的考虑 。**
+
+| 正例 public Class User { String username; /* * 使用 Integer 而不使用 int 定义 age */ Integer age; } |
+|---|
+
+
+**【 推荐 】 POJO 类中的任何布尔类型的变量， 都不要加 is 前缀 ，否则部分框架解析会引起序列化错误。**
+
+| 反例 定义为基本数据类型 Boolean isDeleted 的属性，它的方法也是 isDeleted() ，框架在反向解析的时候， “ 误以为 ” 对应的属性名称是 deleted ，导致属性获取不到，进而抛出异常 注意 在 MySQL 规约中，表达是与否的值采用 is_xxx 的命名方式，所以，需要在 <resultMap> 设置从 is_xxx 到 xxx 的映射关系 |
+|---|
+
+
+**【 强制 】 RPC 方法的返回值和参数必须使用包装数据类型 。**
+
+**【 强制 】所有的 局部变量 能 使用基本数据类型 的就不要使用包装类型（包装类型比基本类型占用字节多） 。 局部变量名称不要太长，无歧义即可，但不能过于简写 。**
+
+**【 推荐 】 定义 DO/DTO/BO/VO 等 POJO 实体类时，尽量 不要设定 任何属性默认值。 坑：反序列化可能导致默认值可以被 null 覆盖。**
+
+领域分层模型
+
+【 强制 】
+
+VO 、 BO 、 PO 、 DTO 、 Pojo 统一定义在项目的 model 下（ 特殊场景下视情况而定 ，比如 basic 下的 没放 到 model 下 ）。其中各模型定义如下：
+
+VO : 与前端交互使用 VO ，接收参数使用 XXXVO, 返回参数使用 XXXResultVO
+
+BO : 业务层 (biz) 使用 BO ，用于业务数据操作处理，以及全闪项目中 Resource 资源缓存。
+
+PO ：持久化层和 NAL 层使用 PO ，用于数据存储到 KVDB 。
+
+DTO ：数据传输层使用 DTO ，用户和底层进程消息通信使用
+
+Pojo ： 用于定义 VO 、 BO 中某些字段为某 个普通 pojo 对象类型 ，或其他需要使用普通 ppojo 场景，一般以 Info 作为后缀，能很清楚的知道这是个普通的 pojo 。 ( 见 2.5 节类后缀统一命名要求 ) 。
+
+**注意： 严禁不同层级之间的实体类混用 ，比如 restful 层使用 BO 返回前端数据，持久化层使 用 BO 做数据固化，业务层使用 PO 做业务操作等错误 。**
+
+OOP 规约
+
+【 强制 】 避免通过一个类的对象引用访问此类的静态变量或静态方法，无谓增加编译器解析成本，直接用类名来访问即可。
+
+【 强制 】 Object 的 equals 方法容易抛空指针异常，应使用常量或确定有值的对象来调用 equals 。
+
+| 正例 "test".equals(object); 反例 object.equals("test"); |
+|---|
+
+
+【 强制 】 所有的覆写方法，必须加 @Override 注解。
+
+【 推荐 】 不能使用过时的类或方法。
+
+【 强制 】类型与中括号 [ ] 紧挨相连来表示数组。
+
+| 正例 定义整形数组 int[ ] arrayDemo 反例 在 main 参数中，使用 String args[ ] 来定义 public static void main ( String args[ ] ){ } |
+|---|
+
+
+【 强制 】在 long 或者 Long 赋值时，数值后使用大写的 L ，不能是小写的 l ，小写容易跟数字 混淆。
+
+| 正例 Long orderNum = 20L; Long second = 6000L; 反例 Long orderNum = 20 l ; Long second = 6000 l ; |
+|---|
+
+
+**【 强制 】 严禁使用递归调用 。递归调用使用不规范会产生栈溢出问题。**
+
+【 强制 】 循环体内，字符串的连接方式，使用 StringBuilder 的 append 方法进行扩展。
+
+说明：下例中，反编译出的字节码文件显示每次循环都会 new 出一个 StringBuilder 对象，然后进行 append 操作，最后通过 toString 方法返回 String 对象，造成内存资源浪费。
+
+| 反例 String str = "start"; for (int i = 0; i < 100; i++) { str = str + "hello"; } |
+|---|
+
+
+工具类封装
+
+**【 强制 】 工具类封装，使用 自定义工具类 （比如 CommonUtil s ）提供的常用公共方法，比如对象判空、字符操作、 bean 操作、对象转换、日期转换、 spring 上下文操作等等。推荐在 Hutool 等提供的常用工具类方法上做一层封装。**
+
+**说明： 不要随意调用第三方工具类方法，最好的做法是在自定义工具类中对第三方提供的常用方法 做一层封装 。这样的好处是便于编码风格一致，方便代码管理和维护 。**
+
+集合操作
+
+【 强制 】自定义对象作为 map 的 key 时，一定要重写 equals 方法和 hashCode 方法。
+
+**说明： 只要重写 equals 方法，一定要重写 hashCode 方法 ；**
+
+【 强制 】泛型通配符 <? extends T> 来接收返回的数据，此写法的泛型集合不能使用 add 方 法，而 <? super T> 不能使用 get 方法，作为接口调用赋值时易出错。
+
+**说明：扩展说一下 PECS （ Producer Extends Consumer Super ）原则：第一、频繁往外读取内容的，适合用 <? extends T> 。第二、经常往里插入的，适合用 <? super T> 。**
+
+【 强制 】不要在 foreach 循环里进行元素的 remove/add 操作。 remove 元素请使用 Iterator 方式，如果并发操作，需要对 Iterator 对象加锁。
+
+| 反例： for(String item : list){ if( 删除元素的条件 ){ list.remove(item); } } 正例： while(iterator.hasNext()){ String item = iterator.next(); if( 删除元素的条件 ){ iterator.remove(); } } |
+|---|
+
+
+**【 推荐 】 使用 entrySet 遍历 Map 类集合 KV ，而不是 keySet 方式进行遍历。**
+
+说明： keySet 其实是遍历了 2 次，一次是转为 Iterator 对象，另一次是从 hashMap 中取出 key 所对应的 value 。而 entrySet 只是遍历了一次就把 key 和 value 都放到了 entry 中，效率更高。如果是 JDK8 ，使用 Map.foreach 方法。
+
+**【 推荐 】判断所有集合内部的元素是否为空，使用 isEmpty() 方法 ，而不是 size()==0 的方式。前者的时间复杂度为 O(1) ，而且可读性更好。**
+
+| 正例 Map<String, Object> map = new HashMap<>(); if(map.isEmpty()) { System.out.println("no element in this map."); } |
+|---|
+
+
+【 强制 】使用集合转数组的方法，必须使用集合的 toArray(T[] array) ，传入的是类型完全一致、长度为 0 的空数组。
+
+| 正例 List<String> list = new ArrayList<>(2); list.add("guan"); list.add("bao"); String[] array = list.toArray(new String[0]); 反例 直接使用 toArray 无参方法存在问题，此方法返回值只能是 Object[] 类，若强转其它类型数组将出现 ClassCastException 错误。 |
+|---|
+
+
+**【 推荐 】 集合初始化时，指定集合初始值大小 。**
+
+**说明：在明确业务情况下，知道集合中需要放多少元素时，需要明确定义集合初始大小 （ 大小指定为 2 的指数次方， 2 n ），减少空间浪费或不必要的扩容带来的性能影响。**
+
+| 正例 List<String> list = new ArrayList<>(2); Map<String, User> userMap = new HashMap<>(8); Set<User> userSet = new HashSet<>(16); |
+|---|
+
+
+构造方法禁止操作
+
+【 强制 】
+
+禁止做复杂操作；
+
+禁止可能抛出异常的操作；
+
+禁止加锁；
+
+如果需要有此类操作，请设置专门的 init() 方法，在构造方法执行后，再执行。
+
+代码段位置
+
+【 强制 】
+
+变量定义放在第一位；
+
+所有构造方法放在第二位；
+
+其他方法放在第三位。
+
+| 正例 public Class UserHandler{ // ① 属性定义位置， 严禁把属性定义写在其他代码段位置 private User uer; private Integer handlerType; // ② 构造方法位置 public UserHandler(){ } public UserHandler(User user, Interger handlerType){ this.user = user; this.handlerType = handlerType; } // ③ get/set 方法，其他方法位置。 其中 get/set 方法放在其他方法前面 public User getUser(User user){ this.user = user; } … public void userParser(){ doSomething(); } } |
+|---|
+
+
+Bean 复制
+
+【 强制 】不允许使用 apache beanUtil ，影响性能 , 可以使用其他方案比如 cglib BeanCopier ， MapStruct ，注意均是浅拷贝。其中 MapStruct 性能最好，推荐使用。如果需要使用 BeanCopier ，可以使用 MS 项目的 ObjectUtils 中封装的方法。
+
+代码重复抽象
+
+**【 强制 】单个方法超过 80 行 的代码考虑封装， 最大不超过 100 行 ；**
+
+说明：除注释之外的方法签名、左右大括号、方法内代码、空行、回车及任何不可见字符的总行数最大不超过 100 行。
+
+**【 强制 】两个类中超过 40% 相似，考虑抽象基类。**
+
+避免过度使用继承
+
+**【 推荐 】 谨慎使用继承的方式来进行扩展，优先使用聚合 / 组合的方式来实现。 继承最大的问题就在于： 继承层次过深、继承关系过于复杂时会影响到代码的可读性和可维护性。**
+
+复用性是面向对象技术带来的很棒的潜在好处之一。如果运用的好的话可以帮助我们节省很多开发时间，提升开发效率。但是，如果被滥用那么就可能产生很多难以维护的代码。
+
+Java 代码的复用有继承、组合以及委托三种具体的实现形式。对于上面提到的继承带来的问题，可以利用组合（ composition ）、接口、委托（ delegation ）三个技术手段一块儿来解决。
+
+避免随意使用 stream 流
+
+【 强制 】
+
+对 Map 、 List 等集合或数组，简单的数据操作使用 for ， 或使用 CollectionUtils 下的 map 、 filter 、 groupingBy 、 filerAndMap 、 filterAndGroup 等工具方法；
+
+数据量大，考虑使用多线程时，且数据之间没有内在联系，推荐 stream 。
+
+**测试数据如下：**
+
+## 1. 如果数据在 1 万以内的话， foreach 循环效率高于 for 和 stream ；
+
+## 2. 如果数据量在 10 万的时候， stream 效率最高，其次是 foreach ，最后是 for ；
+
+## 3. 另外需要注意的是如果数据达到 50 万的话， parallelStream 异步并行处理效率最高，高于 foreach 和 for 。
+
+**自测结果：**
+
+| 循环方式 / 次数 | 1k | 1w | 10w |
+|---|---|---|---|
+| for | 8ms | 45ms | 331ms |
+| foreach | 3ms | 34ms | 311ms |
+| stream | 33ms | 67ms | 248ms |
+
+
+函数嵌套深度
+
+【 强制 】 尽可能降低函数内部 “{}” 嵌套深度，尽量不超过 3 ，最大不超过 4 ，不包含函数起始和终止的 “{}” ；
+
+如果超过 4 层，请封装方法。否则会对单元测试、问题排查带来麻烦。
+
+| 反例 public static void getDemo(){ while(){ if(){ while(){ if(){ for(){ doSomething(); } }else{ } } } } } |
+|---|
+
+
+控制语句
+
+**【 推荐 】 表达异常的分支时，少用 if -else 方式，超过三层的 if -else 的逻辑判断代码可以 使用卫语句、策略模式、状态模式等来实现 .**
+
+说明：如果非得使用 if()…else if()…else… 方式表达逻辑，避免后续代码维护困难，请勿超过 3 层。 比如可使用卫语句改造：
+
+| 反例： if (condition1) { if (condition2) { if (condition3) { System.out.println("hello world"); } } } 正例： if (!condition1) { return; } if (!condition2) { return; } if (!condition3) { return; } System.out.println("hello world"); |
+|---|
+
+
+**【 强制 】 不要在条件判断中执行其它复杂的语句， 将复杂逻辑判断的结果赋值给一个有意义的布尔变量名 ，以提高可读性。**
+
+说明：很多 if 语句内的逻辑相当复杂，阅读者需要分析条件表达式的最终结果，才能明确什么样的条件执行什么样的语句，那么，如果阅读者分析逻辑表达式错误呢？
+
+| 反例： if((file.open(fileName, "w") != null) && (...) || (...)){ … } 正例： final boolean existed = (file.open(fileName, "w") != null) && (...) || (...); if(existed){ ... } |
+|---|
+
+
+**【 推荐 】循环体中的语句要考量性能， 以下操作尽量移至循环体外处理 ，如 定义对象、变量、进行不必要的 try-catch 操作 （这个 try-catch 是否可以移至循环体外）。**
+
+NPE 空指针
+
+**【 推荐 】 方法返回值可以为 null ，不强制返回空集合或空对象等，但需要添加注释充分说明什么情况下会返回 null 值。**
+
+**【 强制 】 防止 NPE ，需对 nul l 值进行判断，注意 NPE 产生的场景：**
+
+返回类型为基本类型， return 包装数据类型的对象时，自动拆箱有可能产生 NPE 。
+
+集合即使 is NotEmpty ，取出的数据元素也可能为 null 。
+
+远程调用返回对象时，一律要求进行空指针判断，防止 NPE 。
+
+级联调用 obj .getA().getB.getC(); 一连串调用，易产生 NPE 。
+
+在 这些情况下 ，需要 做好空指针 null 的判断。
+
+**【 推荐 】 尽量不要传递 null 值， 不传 null 值可以避免方法不支持为 null 入参时产生的空指针问题 。**
+
+为了更好的表明该方法是不是可以传 null 值，可以通过 @NonNull 和 @Nullable 注解来标记。 @NonNull 就表示不能传 null 值， @Nullable 就是可以传 null 值 。
+
+| // 示例 1 public void updatePerson( @Nullable Person person) { if (person == null) { return; } personService.updateById(person); } // 示例 2 public void updatePerson( @NonNull Person person) { personService.updateById(person); } |
+|---|
+
+
+**【 推荐 】 尽量不返回 null 值。 尽量不返回 null 值是为了减少调用者对返回值的为 null 判断，如果无法避免返回 null 值，可以通过返回 Optional 来代替 null 值。也可以通过 @NonNull 和 @Nullable 表示方法会不会返回 null 值。**
+
+| public Optional <Person> getPersonById(Long personId) { return Optional.ofNullable(personService.selectById(personId)); } @Nullable public Person getPersonById(Long personId) { return personService.selectById(personId); } |
+|---|
+
+
+【 强制 】 Java 类库中定义的可以通过预检查方式规避的 RuntimeException 异常不应该通过 catch 的方式来处理，比如： NullPointerException ， IndexOutOfBoundsException 等等。 像数组越界这种异常必须在编码中避免出现，而不是通过 try catch 做异常捕获处理。
+
+| 正例 if (obj != null) { doSomething(); } 反例 try { obj.method(); catch (IndexOutOfBoundsExceptione) { doSomething(); } |
+|---|
+
+
+**【 强制 】 所有异常都要处理 ，或触发回滚流程或报错，所有不处理的异常必须注释明确原因；**
+
+**【 强制 】 catch 时请分清稳定代码和 非稳定代码 ，稳定代码指的是无论如何不会出错的代码。对于非稳定代码的 catch 尽可能进行区分异常类型，再做对应的异常处理。**
+
+**说明： 对大段代码进行 try-catch ，使程序无法根据不同的异常做出正确的应激反应，也不利于定位问题，这是一种不负责任的表现。**
+
+【 强制 】尽量避免使用异常作为正常逻辑判断的手段；
+
+**【 强制 】捕获异常是为了处理它， 不要捕获了却什么都不处理而抛弃之 ，如果不想处理它，请将该异常抛给它的调用者。最外层的业务使用者，必须处理异常， 将其转化为用户可以理解的内容 。**
+
+**【 强制 】不要在 finally 块中使用 return 。**
+
+说明： try 块中的 return 语句执行成功后，并不马上返回，而是继续执行 finally 块中的语句，如果此处存在 return 语句，则在此直接返回，无情丢弃掉 try 块中的返回点。
+
+| 反例 private int x = 0; public int checkReturn() { try { // x 等于 1 ，此处不返回 return ++x; } finally { // 返回的结果是 2 return ++x; } } |
+|---|
+
+
+**【 强制 】异常打印必须使用 log ， 禁止 printstacktrace ，且注意 日志级别 (info 、 debug 、 error) 的选择。**
+
+**【 强制 】日志级别分为 [critical][error][warn][info][debug] 五个等级， 发布产品中默认开启 [warn] 及以上的级别 。 正常流程中禁止出现 [warn] 级别及以上的日志 。**
+
+**【 强制 】 调试过程中可以使用 [info] 级别日志，需频繁打印用于定位问题的使用 [debug] 级别日志。**
+
+**【 强制 】日志打印外层尽量不要有 大循环 ；**
+
+**【 强制 】日志打印外层尽量不要有 大循环 ；**
+
+**【 强制 】 日志打印时请使用英文 ，不要使用中文，避免在不同机器上中文显示乱码问题。**
+
+**【 强制 】 频繁交互或定时任务正常流程不打印 info 以上级别的日志 。**
+
+**【 强制 】在日志输出时， 字符串变量之间的拼接使用 占位符 的方式。**
+
+说明：因为 String 字符串的拼接会使用 StringBuilder 的 append() 方式，有一定的性能损耗。使用占位符仅是替换动作，可以有效提升性能。
+
+| 正例 logger.debug("Processing trade with id: {} and symbol: {}", id, symbol); |
+|---|
+
+
+**【 强制 】生产环境 禁止 直接使用 System.out() 或 System.err() 输出日志或使用 e.printStackTrace() 打印异常堆栈。**
+
+**【 强制 】异常信息应该包括两类信息： 案发现场信息和异常堆栈信息 。**
+
+注意： 日志打印框架会自动把类名，方法名打印出来，不要重复打印类名 . 方法名
+
+| 正例 try{ // doSomething }catch{ logger.error("error, params:{}", 各种输入参数用于调试 , e); } |
+|---|
+
+
+**如果不处理，那么 通过关键字 throws 往上抛出 。**
+
+**【 强制 】 lock 必须在 try 之前，且 lock 和 try 之间 禁止加任何代码 ；必须 在 finally 中执行 unlock() 方法释放锁资源。**
+
+| 反例 Lock lock = new XxxLock(); lock.lock(); // lock() 和 try 之间禁止加其他任何代码 doSomething(); try { doOthers(); } finally { // 必须在 finally 中释放锁资源 lock.unlock(); } |
+|---|
+
+
+**【 强制 】高并发时，同步调用应该去考量锁的性能损耗。 能用无锁数据结构，就不要用锁；能锁区块，就不要锁整个方法体；能用对象锁，就不要用类锁 。**
+
+【 推荐 】并发修改同一记录时，避免更新丢失，需要加锁。要么在应用层加锁，要么在缓存加锁，要么在数据库层使用乐观锁，使用 version 作为更新依据。
+
+【 推荐 】多线程并行处理定时任务时， Timer 运行多个 TimeTask 时，只要其中之一没有捕获抛出的异常，其它任务便会自动终止运行，使用 ScheduledExecutorService 则没有这个问题。
+
+【 强制 】在使用尝试机制来获取锁的方式中，进入业务代码块之前，必须先判断当前线程是否持有锁。锁的释放规则与锁的阻塞等待方式相同。
+
+说明： Lock 对象的 unlock 方法在执行时，它会调用 AQS 的 tryRelease 方法（取决于具体实现类），如果当前线程不持有锁，则抛出 IllegalMonitorStateException 异常。
+
+| 正例 Lock lock = new XxxLock(); // ... boolean isLocked = lock.tryLock(); if (isLocked) { try { doSomething(); doOthers(); } finally { lock.unlock(); } } |
+|---|
+
+
+业务 编码 规范
+
+VO /BO/PO/DTO/Pojo
+
+【 强制 】 VO 、 BO 、 PO 、 DTO 、 Pojo 统一定义在项目的 model 下（特殊场景下视情况而定 ，比如 basic 下的 不 放到 model 下 ）。其中各模型定义如下：
+
+VO : 与前端交互使用 VO ，接收参数使用 XXXVO, 返回参数使用 XXXResultVO
+
+BO : 业务层 (biz) 使用 BO ，用于业务数据操作处理，以及全闪项目中 Resource 资源缓存。
+
+PO ：持久化层和 NAL 层使用 PO ，用于数据存储到 KVDB 。
+
+DTO ：数据传输层使用 DTO ，用户和底层进程消息通信使用
+
+Pojo ：普通 Pojo 类， 用于定义 VO 、 BO 中某些字段为某 个普通 pojo 对象类型 ，或其他需要使用普通 pojo 的 场景，一般以 Info 作为后缀，能很清楚的知道这是个普通的 pojo 。 ( 见 2.5 节类后缀统一命名要求 )
+
+**说明 ： 严禁不同层级之间的实体类混用 ，比如 restful 层使用 BO 返回前端数据，持久化层使用 BO 做数据固化，业务层使用 PO 做业务操作等错误。**
+
+【强制】 接收前端参数需要定义 VO( 命名做到见名知意即可 ) ，不可使用 bo 、 dto 或 map 接参数。推荐在参数大于 2 个的情况，使用 VO 接收参数， 2 个或 2 个以下，可直接使用定义参数名接收。
+
+| 直接使用参数接收 @ApiOperation(value = " 根据 ctrlId 获取控制器详情 ") @GetMapping("/{ctrlId}") public Result<Ctrl> findById(@PathVariable("ctrlId") Integer ctrlId ) { Ctrl ctrl = ctrlService.findById(ctrlId); if (Objects.isNull(ctrl)) { throw new MyResourceNotFoundException(); } return Result.isOk(ctrl); } 定义 VO 对象接收参数 @ApiOperation(value = " 设置 Alarm 属性 ") @PutMapping("/alarmSet") public Result setAlarm(@RequestBody @Valid CtrlAlarmSetVO vo ) { return ctrlService.setAlarm(vo); } |
+|---|
+
+
+【 推荐 】 在自动生成 PO 时候不需要使用 bumblebee 生成枚举类。定义整型 Integer 类型即可。注意：为和底层 c 保持类型一致， DTO 中使用 bumblebee 生成枚举类（ yaml 文件中定义），和 VO 、 BO 定义的枚举不复用。
+
+例如： StorPoolPO 中的 healthStatus 字段类型 Integer 来存储，这样存 KVDB 节省空间，传输也节省字节。
+
+| Class StorPoolPO extends AbsctractMessage{ private Integer id; private Integer healthStatus; // 定义为 Integer 类型 ... } |
+|---|
+
+
+**【强制】 注意在 vo 中要写明 swagger 注释， 给前端明确的参数说明。比如状态值各自的含义。**
+
+| /** * 是否开启异步创建 */ @ApiModelProperty(value = " 是否异步返回 , true: 异步， false: 同步 ", required = true) private Boolean isAsync; |
+|---|
+
+
+【强制】 使用 javax.validation 做参数校验， e.g. String 类型可用 @NotBlank ，数值类型等基本类型或包装类型可用 @NotNull 等 ，并做错误信息国际化处理 。
+
+| /** * 获取用户登录 Id */ @ApiModelProperty(value = " 用户登录 Id") @NotNull ( message = I18nRbacKeyConstants.USER_ID_IS_NULL ) private Integer userId; |
+|---|
+
+
+| /** * 创建存储池接口 * * @author xxx * @date 2023/04/14 08:32 * @param vo * @return void */ @ApiOperation(" 创建存储池接口 ") @ApiResponseModel(dataType = Result.class) @ApiResponses(value = @ApiResponse(code = 10001, message = " 未生效 ")) @PostMapping public void createStorPool(@RequestBody @Valid TestDemoVo vo) throws IOException { } |
+|---|
+
+
+Controller 层原则
+
+【强制】 一定不要把业务代码放在 Controller 中，业务代码要交给 Service 处理。
+
+业务代码放到 Service 的好处 ：
+
+避免 Controller 的代码过于臃肿，进而难以维护和扩展。
+
+抽象业务处理逻辑，方便复用，可能会有其他的 Service 用到。
+
+避免一些小问题比如 Controller 层通过 @Value 注入值会失败。
+
+更好的进行单元测试。如果将业务代码放在 Controller 中，会增加测试难度和不确定性。
+
+| 反例 @RestController public class UserRest { @Autowired private UserRepository userRepository; @GetMapping("/users/{id}") public Result<UserVO> getUser(@RequestParam(name = "userId", required = true) Long userId) { User user = repository.findById(id) .orElseThrow(() -> new UserNotFoundException(id)); UserVO userVO = new UserVO(); BeanUtils.copyProperties(user, userVO);// 演示使用 // 可能还有其他业务操作 ... return Result.success(userVO); } ... } |
+|---|
+
+
+Job 和 Biz 层原则
+
+**Job 命名规则**
+
+【强制】 Job 一般分三类：级联 Job 、组合 Job 和定时 Job ，具体业务中使用时的命名规则如下：
+
+| Job 类型 | 命名规则 | 示例 |
+|---|---|---|
+| CascadeJobProcessor | 业务 + 动作 +CascadeProcessor | LunCreateCascadeProcessor |
+| ComposeJobProcessor | 业务 + 动作 +ComposeProcessor | LunUpdateComposeProcessor |
+| ScheduledJobProcessor | 业务 +ScheduledProcessor | LunScheduledProcessor |
+
+
+**Phase 命名规则**
+
+【强制】 组合 Job 中可分多个执行阶段，其命名规则如下： ( 各阶段名称业务 + 动作前缀不是必须的 )
+
+| Phase 场景 | 命名规则 | 示例 |
+|---|---|---|
+| 参数校验或条件检查 Phase | ( 业务 + 动作 )+CheckParamPhase O r ( 业务 + 动作 )+Check Condition Phase | LunCreateCheckParamPhase StorPool CreateCheckParamPhase 或 CheckParamPhase CheckParamPhas |
+| 发消息 Phase: 发送多个进程 | ( 业务 + 动作 ) +SendMultPhase | LunUpdateSendMultPhase 或 SendMultPhase |
+| 发消息 Phase: 发送 单 个进程 | ( 业务 + 动作 ) +Send+ 进程名称 +Phase | LunUpdateSendCsPhase 或 SendCsPhase |
+| 持久化 Phase | ( 业务 + 动作 ) +SaveConfigPhase | LunDeleteSaveConfigPhase 或 SaveConfigPhase |
+
+
+**Service 职责划分**
+
+【强制】 biz 下的各业务模块的 Service 职责划分，主要包括这几项功能服务：业务服务、消息发送服务、 Pojo 对象转换服务、资源配置服务。其中，
+
+# 1 ）业务服务： 主要是业务逻辑编写
+
+# 2 ）消息发送服务： 主要是向底层进程发送消息
+
+# 3 ） Pojo 对象转换服务 : 主要是 VO 、 BO 、 PO 、 DTO 之间的对象转换的封装，有的业务直接使用 Mapper 就能满足需求的，则不需要该 Service 。
+
+# 4 ）资源配置服务： 主要负责资源配置的增、删、改、查操作。
+
+| 职责 | 命名规则 | 示例 | 内容与职责 |
+|---|---|---|---|
+| 业务 Service | 业务 +Service o r 业务 + 动作 +Service | Lun Service StorPoolCreateService | 主要负责业务的编写，包括参数校验，缓存数据的获取等 |
+| 消息发送 Service | 业务 +MsgSendService | S torPoolMsgSendService | 负责给各进程发送消息，包含重发逻辑 发送消息 Phase 中，直接调用该类的方法 |
+| Pojo 对象 转换 Service | 业务 +Convert or Service | L unConvertorService | 负责对象的转换，包括 VO 与 BO ， BO 与 DTO ， BO 与 PO 的转换 ObjConvertor 中引用 ObjMapper ， Service 中统一调用 Convertor 的方法 |
+| 资源 配置 Service | 业务 +ResourceService | L unResource Service | 负责同时更新持久化数据和 Res 数据， 包括对资源配置的增删改查操作 。 开发原则 : 1. 业务 Service 中不允许出现 PO 类，全部放入 ResourceService 中 2.ResouceService 中不允许引用业务 Service |
+| … |   |   |   |
+
+
+**Job Processor 编写规则**
+
+【强制】 不能在 excute 中编写业务逻辑，必须调用 Service 提供的业务接口。
+
+| 反例 @Component class StorPoolCreateSendDsmPhase extends AbstractPhaseProcessor<StorPoolVO, MsgResponse> { ... @Override public MsgResponse execute(StorPoolVO param) { // 禁止在 job 中写业务逻辑 // 将 StorPoolVO 转换成 StorPoolOpReq PoolReq req = storPoolMapper.convVoToDto(vo); req.setAction(PoolAct.POOL_ACT_CREAT); req.setPoolID(storPoolId); req.setPoolSN(LOW, storPoolSn.getLeastSignificantBits()); req.setPoolSN(HIGH, storPoolSn.getMostSignificantBits()); // 初始化消息实体 MsgParam param = new MsgParam(); param.setHasAck(true); param.setOpcode(OpcodeEnum.STORPOOL_CREATE); return msgClient.sendSingleToSingleSync(null, req.toByteArray(), param); } ... } 正例 @Component class StorPoolCreateSendDsmPhase extends AbstractPhaseProcessor<StorPoolVO, MsgResponse> { ... @Override public MsgResponse execute(StorPoolVO param) { return storPoolCreateService. StorPool CreateSendDsm(param, storPoolId, storPoolSn); } ... } |
+|---|
+
+
+国际化原则
+
+**异常错误国际化**
+
+【强制】 异常错误码信息统一在 各自 mod ule 下定义。 比如 biz 中的业务错误码，定义在 Biz Err Enum 中， 对应的国际化文件 为 m essages_biz_errcode.properties 。
+
+alarm/hw/performance 等 module ，也应该定义自己错误码枚举类和国际化配置文件。
+
+**错误码 Biz ErrEnum 定义**
+
+| public enum BizErrEnum { ... /** * dg 数量超过最大 dg 数限制 */ DG_COUNT_IS_MORE_THAN_MAX(515,"DG_COUNT_IS_MORE_THAN_MAX"), /** * RAID10 、 RAID60 、 RAID50 中必须有两个以上 DG */ LESS_THAN_TWO_DGS_FOR_RAID(516, "LESS_THAN_TWO_DGS_FOR_RAID") ... } |
+|---|
+
+
+# 2 ）错误信息国际化在 m essages_biz_errcode.properties 中定义
+
+| #--------------------------------------------- 基础功能错误国际化 --start----------------------------------# # 存储池 ONLY4_DISKS_IN_DG_FOR_RAID= 当前硬盘分组下只能有四块盘 DG_COUNT_IS_MORE_THAN_MAX=RAID 级别有最大 DG 数量限制， dg 数量超过最大 DG 数量限制 LESS_THAN_TWO_DGS_FOR_RAID=RAID10 、 RAID50 、 RAID60 必须有两个以上硬盘分组 |
+|---|
+
+
+# 3 ）使用
+
+| private void checkRddCondition(UpdateStorPoolVO vo, Map<Short, Long> countByDgId) { ... // RAID50 、 RAID60 、 RAID10 创建时必须有大于或等于 2 个 DG int dgSize = countByDgId.size(); Integer minCnt = raidLevel.getMinDgCount(); if (dgSize < minCnt) { throw new BizException( BizErrEnum.LESS_THAN_TWO_DGS_FOR_RAID ); } ... } |
+|---|
+
+
+# 4 ）响应结果示例
+
+| { … "code": 516, "message": "RAID10 、 RAID50 、 RAID60 必须有两个以上硬盘分组 ", … } |
+|---|
+
+
+**错误详细信息、提示信息国际化**
+
+【强制】 每个 module 下都有对应的国际化常量类和对应的国际化配置文件，比如
+
+biz: I18nBizKeyConstants, m essages_biz.properties
+
+model : I18nModelKeyConstants, m essages_model.properties
+
+hw: I18nHwKeyConstants, m essages_hw.properties
+
+以下信息需要在各自 mod ule 中定义国际化语言 ：
+
+# 1 . 业务错误详细信息国际化
+
+业务中需要向客户端返回的异常详细信息
+
+**GUI 提示消息国际化**
+
+消息提醒：比如新盘接入提醒，外部盘加入系统提醒
+
+**参数校验错误信息国际化**
+
+VO 中对前端请求参数做校验的错误信息国际化。
+
+示例：
+
+**I18nModelKeyConstants**
+
+| public final class I18nModelKeyConstants { /* ----------------------------------------- 基础功能 start ----------------------------------------- */ ... /** * 存储池参数校验 */ public static final String STORPOOL_ID_NOT_NULL = "STORPOOL_ID_NOT_NULL"; public static final String STORPOOL_NAME_NOT_NULL = "STORPOOL_NAME_NOT_NULL"; public static final String RAID_LEVEL_INVALID = "RAID_LEVEL_INVALID"; ... } |
+|---|
+
+
+**m essages_model.properties**
+
+| #------------------------------------------------- basic start --------------------------------------------------# STORPOOL_ID_NOT_NULL= 存储池 id 不能为空 STORPOOL_NAME_NOT_NULL= 存储池名称不能为空 RAID_LEVEL_INVALID=RAID 级别不合法 |
+|---|
+
+
+**StorPool VO**
+
+| @Data @ApiModel(value = "StorPoolVO", description = " 存储池交互请求实体类 ") public class StorPoolVO implements Serializable { ... /** * 冗余模式： 0:DISK_RDD( 盘级冗余 ) 1:ENCL_RDD( 框级冗余 ) */ @NotNull(message = I18nModelKeyConstants.RDD_POLICY_INVALID ) @ApiModelProperty(value = " 冗余模式 ", required = true) private RddPolicyEnum redundancyPolicy; } |
+|---|
+
+
+错误码规范
+
+【强制】 错误码必须定义 Code 和 Message ，且在错误码上加上注释说明。
+
+其中，
+
+注释内容：错误描述，错误码： code 。
+
+错误描述使用常量值和国际化 properties 文件中的 Key 保存一致
+
+| public enum ErrEnum { ... /** * dg 数量超过最大 dg 数限制 ，错误码： 515 */ DG_COUNT_IS_MORE_THAN_MAX(515,"DG_COUNT_IS_MORE_THAN_MAX"), /** *RAID10 、 RAID60 、 RAID50 中必须有两个以上 DG ，错误码： 516 */ LESS_THAN_TWO_DGS_FOR_RAID(516, "LESS_THAN_TWO_DGS_FOR_RAID") ... } |
+|---|
+
+
+【强制】 业务代码中不要复用 SYSTEM_ERR OR 的 code (1) ， 原则上业务异常一个 code 对应一个 msg ，即在对应的 ErrEnum 中定义业务错误枚举。
+
+说明：方便异常错误信息统一管理，更重要的是测试后续会根据错误 code 做异常场景的覆盖，包括自动化测试脚本的覆盖等。
+
+| 反例 public void startDsEventMonitor() { // 1 、从本地配置获取的盘框的 ds 节点信息 ... / / 正确的写法是在 Err Enum 中定义业务错误 code 和 msg Assert.notEmpty(dsConfInfoMap, () -> new BizException( BizErrEnum.SYSTEM_ERROR) ) ; // 2 、给每个盘框和控制框中的 ds 发送消息 for (Map.Entry<Short, List<Short>> entry : dsConfInfoMap.entrySet()) { ... } } |
+|---|
+
+
+【强制】 业务代码中禁止不定义错误枚举，而直接抛出错误描述信息方式抛出异常。
+
+| 反例 public void startDsEventMonitor() { ... / / 正确的写法是在 Err Enum 中定义业务错误 code 和 msg Assert.notEmpty(dsConfInfoMap, () -> new BizException( “ ds conf info is null ” )) ; } |
+|---|
+
+
+properties 和 pom 文件规范
+
+p roperties 配置文件编写规范
+
+p roperti es 分类要求
+
+整个项目有总 properties 文件，每个 module 下都有各自的 properties 文件，结构如下：
+
+| ms-- --alarm aplication-alarm.properties ：告警相关配置 --biz aplication-biz.properties ：业务相关配置 - - hw aplication-hw.properties ：硬件采集相关配置 --performance aplication-perf.properties ：性能监控相关配置 --rbac aplication-rbac.properties ：权限管理相关配置 --start aplication.properties ： ms 全局配置 aplication- dev .properties ： ms 开发环境全局配置 aplication-test.properties ： ms 测试环境全局配置 aplication-prod.properties ： ms 生产环境全局配置 |
+|---|
+
+
+a larm 、 biz 、 hw 、 pref 、 rbac 下的 properties 用于配置各业务模块置信息，如图所示 。
+
+application. properties 下主要配置整个 ms 的公共的配置信息，如图所示。
+
+application-dev. properties 、 a pplication- test . properties 、 a pplication- prod . properties 这三个配置文件主要配置开发、测试、生产环境下的有区别的配置信息，如图所示。
+
+properties 书写格式
+
+# 1 ）规范注释
+
+# 2 ）业务相关的配置以 ms 作为前缀，并加上相关业务名称。如下图所示：
+
+pom .xml 文件编写规范
+
+在父 pom 中定义 maven 信息
+
+需要添加详细注释信息
+
+在 properties 标签中定义版本信息。
+
+dependency 标签之间空一行
+
+在子 pom 中直接引用父 pom 的 maven 配置
+
+添加注释说明
+
+无需写版本信息
+
+Long 类型字段返回前端精度丢失处理
+
+**【强制】 Long 类型字段赋值后传到前端，前端使用 Number 类型接收会发生精度丢失情况。需要在 ResultVO 中的 Long 类型字段上 添加注解 @JsonSerialize ，序列化转换为 String 类型。 ( 比如， ActiveTaskResultVO 中 Long 类型的 id ，赋值 1234567890123456789l ，前端接受时会丢失精度，前端接收到的变为 12345678901234567000) 。**
+
+**同时需要在 swagger 注解中添加 dataType = "java.lang.String" ，保证接口文档中的定义是转换后的 String 类型**
+
+| public class ActiveTaskResultVO implements Serializable { /** * 任务 id */ @ApiModelProperty(value = " 任务 id", dataType = "java.lang.String" ) @JsonSerialize(using = LongJsonSerializer.class) private Long id; ... } |
+|---|
+
+
+check/validate 、 is/has 方法前缀名区别
+
+check/validate 前缀
+
+**【强制】 check 和 validate 作为方法前缀名，一般用于业务校验，校验失败抛出异常 。**
+
+| private void checkCreatedHostParam (CreateHostVO vo) { // 批量与非批量校验 if (vo.getHostList().size() > NumberConstants.INTEGER_ONE && CollectionUtils .isNotEmpty(vo.getInitiatorList())) { throw new BizException(BizErrEnum.INI_NONSUPPORT_IN_MULTI_HOSTS); } ... } |
+|---|
+
+
+is/has 前缀
+
+**【强制】 is 和 has 作为方法前缀名，一般用于返回 boolean 类型的方法 。**
+
+**其中， is 前缀主要表达 “ 是不是 ” 的含义，用于判断主体对象本身，比如判断 dg 是不是超冗余，如下所示：**
+
+| private boolean isDgRddBoundary (List<DiskBO> diskBOList, MsRaidLevelEnum raidLevel) { return calcBadDiskCount(diskBOList) == raidLevel.getRddDiskCountPerDg(); } |
+|---|
+
+
+**has 前缀主要表达 “ 有没有 ” 的含义，用于判断主体对象的子对象，比如判断 dg 下有没有坏盘，如下所示：**
+
+| private boolean hasBadDisk (List<DiskBO> diskBOList) { return calcBadDiskCount(diskBOList) >= 1; } |
+|---|
+
+
+**方法职责单一、不要有隐藏逻辑**
+
+**【强制】 切记不要在简单 的判断校验逻辑中隐藏特殊逻辑 ，比如在 checkDgParam 中隐藏一段向底层发送消息的逻辑，这就是典型的 “ 名不副实 ” ，这个是最忌讳的，会给后续的开发人员留下 “ 巨坑 ” 。**
+
+Restful 接口规范
+
+【 强制 】
+
+**详细例子请见《附录： Restful 接口概设规范要求》文档。**
+
+URI 设计原则
+
+**在 Restful 架构中，每个网址代表一种资源（ resource ），所以网址中不能有动词， 只能有名词 。一般来说，资源同种记录的 “ 集合 ” （ collection ），所以 API 中的名词也应该使用 复数 。 对于资源的具体操作类型， 由 HTTP 动词表示 。**
+
+常用的 HTTP 动词有下面四个。
+
+GET ：从服务器取出资源（一项或多项）。
+
+约定：当查询参数比较复杂或大于 3 个时， HTTP 动词使用 POST 。
+
+POST ：在服务器新建一个资源。
+
+PUT ：在服务器更新资源。
+
+DELETE （ DELETE ）：从服务器删除资源。
+
+| 反例： GET /diskgroups/ID/show ：列出某个磁盘组信息 DELELE /d iskgroups/ID/remove 删除某个磁盘组 正例： GET /diskgroups/list ：列出所有的磁盘组， list 可以不写，约定写上 GET /diskgroups/ID ：列出某个磁盘组信息 GET /diskgroups/ID/vds/list ：列出某个磁盘组下的所有虚拟盘 POST /diskgroups/ ：新建一个磁盘组 PUT /diskgroups/ID ：更新某个磁盘组信息 DELETE /diskgroups/ID 删除某个磁盘组 DELETE /diskgroups/ID/vds/ID 删除某个磁盘组下的指定虚拟盘 |
+|---|
+
+
+接口版本 ( 待定 )
+
+有必要时，应该将 API 的版本号放入 URL 。 例如， https://api.xxx.com/v1/diskgroups/
+
+另一种做法是，将版本号放在 HTTP 头信息中 。
+
+规范要求
+
+【 强制 】 URI 路径设计中的遵守单词小写和多个单词使用 ‘-’ 连接形式，避免使用单驼峰或 ‘_’ 形式，比如 historyAlarms 应该写作 history-alarms 。
+
+| 反例： GET /historyAlarms/1 GET /history_alarms/1 正例： GET /history-alarms/1 |
+|---|
+
+
+【 推荐 】 最常见的一种设计错误，就是 URI 包含动词。因为 " 资源 " 表示一种实体，所以应该是名词， URI 不应该有动词，动词应该放在 HTTP 协议中 。
+
+| 反例： GET /alarms/show/1 //show 是动词，这个 URI 就设计错误 正例 : GET /alarms/1 |
+|---|
+
+
+【 推荐 】 如果某些动作是 HTTP 动词表示不了的，你应该把动作做成一种资源，比如导出告警日志文件。
+
+| 反例： GET /alarms/export 正例： GET /alarms/logs |
+|---|
+
+
+代码优化常用技巧
+
+**避免炫技式单行代码**
+
+**代码没必要一味追求 “ 短 ” ，是否易于阅读和维护也非常重要。像炫技式的单行代码就非常难以理解、排查和修改起来都比较麻烦且耗时。**
+
+| 反例 if (response.getData() != null && CollectionUtils.isNotEmpty(response.getData().getSomething ())) { l ist = response.getData().getSomething().stream().map(ResponseBuilderV2::buildList).collect(Collectors.toList()); } 正例 T data = response.getData(); if ( data != null && CollectionUtils.isNotEmpty( data . getSomething ())) { list = StreamUtil.map( data . getSomething (),ResponseBuilderV2::buildList); } |
+|---|
+
+
+**提取通用处理逻辑**
+
+对于多个方法中存在相同或类似逻辑代码，必须提取通用处理函数，做好封装。除了简单直白的封装抽公共函数之外，也可以利用注解、反射和动态代理是 Java 语言中的利器，使用得当的话，可以大大简化代码编写，并提高代码的可读性、可维护性和可扩展性。
+
+**我们可以利用 注解 + 反射 和 注解 + 动态代理 来提取类、类属性或者类方法通用处理逻辑，进而避免重复的代码。虽然可能会带来一些性能损耗，但与其带来的好处相比还是非常值得的。**
+
+**通过 注解 + 反射 这种方式，比如说在通过 Spring Boot 中通过注解验证接口输入的数据就是这个思想的运用，我们通过注解来标记需要验证的参数，然后通过反射获取属性的值，并进行相应的验证。**
+
+**通过 注解 + 动态代理 这种，可以在运行时生成代理对象，从而实现通用处理逻辑。比如说 Spring 框架中， AOP 模块正是利用了这种思想，通过在目标类或方法上添加注解，动态生成代理类，并在代理类中加入相应的通用处理逻辑，比如事务管理、日志记录、缓存处 理等**
+
+| @LogRecord(content = " 修改了存储池 raid 级别：从 “#oldLevel”, 修改到 “# vo.getLevel()”", id="# vo.getStorPoolId()") public void updateStorPool(StorPoolVo vo){ // 查询出原来的 raid 级别是什么 LogRecordContext.putVariable("oldLevel ", xxx); // TODO 更新存储池 } |
+|---|
+
+
+**基于接口编程提高扩展性**
+
+基于接口而非实现编程是一种常用的编程范式，也是一种非常好的编程习惯。
+
+基于接口编程可以让代码更加灵活、更易扩展和维护，因为接口可以为不同的实现提供相同的方法签名（方法的名称、参数类型和顺序以及返回值类型）和契约（接口中定义的方法的行为和约束，即方法应该完成的功能和要求），这使得实现类可以相互替换，而不必改变代码的其它部分。另外，基于接口编程还可以帮助我们避免过度依赖具体实现类，降低代码的耦合性，提高代码的可测试性和可重用性。
+
+比如在编写短信服务、邮箱服务、转储服务等常用第三方服务的代码时，我们可以先定义一个接口，接口中抽象出具体的方法，然后实现类再去实现这个接口。
+
+| public interface SmsSender { SmsResult send(String phone, String content); SmsResult sendWithTemplate(String phone, String templateId, String[] params); } /* * 阿里云短信服务 */ public class AliyunSmsSender implements SmsSender { ... } /* * 腾讯云短信服务 */ public class TencentSmsSender implements SmsSender { ... } |
+|---|
+
+
+如果想要替换项目中使用的短信服务也比较简单，修改的代码非常少，甚至说可以直接通过修改配置无需改动代码就能轻松更改短信服务。
+
+**善用设计模式**
+
+实际开发项目的过程中，我们应该尽量多地使用现有的设计模式来优化我们的代码，但不要过度使用设计模式、滥用设计模式。
+
+**介绍几种在源码中非常常见的设计模式：**
+
+**工厂模式（ Factory Pattern ）**
+
+通过定义一个工厂方法来创建对象，从而将对象的创建和使用解耦，实现了 “ 开闭原则 ” 。
+
+**建造者模式（ Builder Pattern ）**
+
+通过链式调用和流式接口的方式，创建一个复杂对象，而不需要直接调用它的构造函数。复杂对象的创建可以使用建造者模式优化。
+
+**单例模式（ Singleton Pattern ）**
+
+确保一个类只有一个实例，并且提供一个全局的访问点，比如常见的 Spring Bean 单例模式。
+
+**策略模式（ Strategy Pattern ）**
+
+属于对象的行为模式。其用意是针对一组算法，将每一个算法封装到具有共同接口的独立的类中，从而使得它们可以相互替换。
+
+当代码中有一个包含大量条件逻辑（即 if 语句）的方法时，你应该考虑使用策略模式对其进行优化，这样代码更加清晰，同时也更容易维护。除了策略模式之外， Map+ 函数式接口也能实现类似的效果，代码一般还要更简洁一些。
+
+**责任链模式（ Chain of Responsibility Pattern ）**
+
+为请求创建了一个接收者对象的链。这种模式给予请求的类型，对请求的发送者和接收者进行解耦。
+
+责任链模式下，存在多个处理者，这些处理者之间有顺序关系，一个请求被依次传 递给每个处理者（对应的是一个对象）进行处理。处理者可以选择自己感兴趣的请求进行处理，对于不感兴趣的请求，转发给下一个处理者即可。如果满足了某个条件，也可以在某个处理者处理完之后直接停下来。
+
+责任链模式下，如果需要增加新的处理者非常容易，符合开闭原则。像 MyBatis 、 Netty 、 OKHttp3 、 SpringMVC 、 Sentinel 等知名框架都大量使用了责任链模式。
+
+**原型模式（ Prototype Pattern ）**
+
+通过复制现有的对象来创建新的对象，从而避免了对象的创建成本和复杂度。
+
+**适配器模式（ Adapter Pattern ）**
+
+将一个类的接口转换成客户端所期望的接口，从而解决了接口不兼容的问题。
+
+**桥接模式（ Bridge Pattern ）**
+
+将抽象部分与实现部分分离开来，从而使它们可以独立变化。
+
+**装饰器模式（ Decorator Pattern ）**
+
+动态地给一个对象添加一些额外的职责，比如 Java 中的 IO 流处理。
+
+**代理模式（ Proxy Pattern ）**
+
+为其他对象提供一种代理以控制对这个对象的访问，比如常见的 Spring AOP 代理模式。
+
+**观察者模式（ Observer Pattern ）**
+
+定义了对象之间一种一对多的依赖关系，从而当一个对象的状态发生改变时，所有依赖于它的对象都会得到通知并自动更新。
+
+观察者模式也是解耦的利器。当对象之间存在一对多关系，可以使用观察者模式，让多个观察者对象同时监听某一个主题对象。当主题对象状态发生变化时，会通知所有观察者，观察者收到通知之后可以根据通知的内容去针对性地做一些事情。 Spring 事件就是基于观察者模式实现的。
+
+**规范日志打印**
+
+不要随意打印日志，确保自己打印的日志是后面能用到的。
+
+打印太多无用的日志不光影响问题排查，还会影响性能，加重磁盘负担。
+
+打印日志中的敏感数据比如身份证号、电话号、密码需要进行脱敏。
+
+生产环境禁止输出 DEBUG 日志，避免打印的日志过多（ DEBUG 日志非常多）。
+
+异常日志需要打印完整的异常信息。
+
+| 反例 try { // 读文件操作 readFile(); } catch (IOException e) { // 只保留了异常消息，栈没有记录 log.error(" 读文件错误 error:{}", e.getMessage()); } 正例 try { // 读文件操作 readFile(); } catch (IOException e) { logger.error(" 读文件错误 error:{}", e.getMessage(), e); } |
+|---|
+
+
+避免层层打印日志。
+
+举个例子： method1 调用 method2 ， method2 出现 error 并打印 error 日志， method1 也打印了 error 日志，等同于一个错误日志打印了 2 遍。
+
+尽量不要打印日志后又将异常抛出。
+
+| 反例 try { ... } catch (IllegalArgumentException e) { log.error(" 出现异常啦 ", e); throw e; } 正例 try { ... } catch (IllegalArgumentException e) { log.error(" 出现异常啦 ", e); } // 或者包装成自定义异常之后抛出 try { ... } catch (IllegalArgumentException e) { throw new MyBusinessException(" 一段对异常的描述信息 .", e); } |
+|---|
+
+
+**异常规范处理**
+
+规范要求参见 1.5.7 《异常》。
+
+**所有的异常都应该由最上层捕获并处理 ，这样代码更简洁，还可以避免重复输出异常日志。 如果我们都在业务代码中使用 try-catch 或者 try-catch-finally 处理的话，就会让业务代码中冗余太多异常处理的逻辑，对于同样的异常我们还需要重复编写代码处理，还可能会导致重复输出异常日志。这样的话，代码可维护性、可阅读性都非常差。**
+
+使用 try-with-resource 关闭资源。
+
+《 Effective Java 》中明确指出：面对必须要关闭的资源，我们总是应该优先使用 try-with-resources 而不是 try-finally 。
+
+适用范围（资源的定义）： 任何实现 java.lang.AutoCloseable 或者 java.io.Closeable 的对象
+
+关闭资源和 finally 块的执行顺序： 在 try-with-resources 语句中，任何 catch 或 finally 块在声明的资源关闭后运行
+
+**不要把异常定义为静态变量 ，因为这样会导致异常栈信息错乱。每次手动抛出异常，我们都需要手动 new 一个异常对象抛出。**
+
+其他异常处理注意事项
+
+**抛出完整具体的异常信息， 尽量自定义异常 ，而不是直接使用 RuntimeException 或 Exception 。**
+
+优先捕获具体的异常类型。
+
+捕获了异常之后一定要处理，避免直接吃掉异常。
+
+**正确使用线程池**
+
+总结了 10 个使用线程池的注意事项：
+
+线程池必须手动通过 ThreadPoolExecutor 的构造函数来声明，避免使用 Executors 类创建线程池，会有 OOM 风险。
+
+监测线程池运行状态。
+
+建议不同类别的业务用不同的线程池。
+
+别忘记给线程池命名。
+
+正确配置线程池参数。
+
+别忘记关闭线程池。
+
+线程池尽量不要放耗时任务。
+
+避免重复创建线程池。
+
+线程池和 ThreadLocal 共用，可能会导致线程从 ThreadLocal 获取到的是旧值 / 脏数据。
+
+据业务场景选择合适的拒绝策略，不要忽略它！
+
+**统一接口返回值**
+
+restful 接口返回的数据一定要统一格式，这样更方面对接前端开发的同学以及其他调用该接口的开发。通常来说，下面这些信息是必备的：
+
+**状态码和状态信息 ：可以通过枚举定义状态码和状态信息。状态码标识请求的结果，状态信息属于提示信息，提示成功信息或者错误信息。**
+
+**请求数据： 请求该接口实际要返回的数据。**
+
+| 正例 public class PostRest { @GetMapping("/list") public Result<List<SysPost>> getPosts() { ... return Result.ok(posts); } } |
+|---|
+
+
+常用类命名技巧
+
+类命名规范对代码的阅读理解有很大的帮助，见名知意。
+
+**管理类命名**
+
+写代码时少不了对统一资源的管理，清晰的启动过程可以有效的组织代码。为了让程序运行起来，少不了各种资源的注册、调度，少不了公共集合资源的管理。
+
+| 后缀 | 示例 | 说明 |
+|---|---|---|
+| Bootstrap Starter | AbstractBootstrap ServerBootstrap MacosXApplicationStarter DNSTaskStarter | 一般作为程序启动器使用，或者作为启动器的基类。通俗来说，可以认为是 main 函数的入口。 |
+| Processor | CompoundProcessor BinaryComparisonProcessor DefaultDefaultValueProcessor | 某一类功能的处理器，用来表示某个处理过程，是一系列代码片段的集合。如果你不知道一些顺序类的代码怎么命名，就可以使用它。全闪 JOB 框架中很多类都是以它作为后缀 |
+| Manager | AccountManager DevicePolicyManager TransactionManager | 对有生命状态的对象进行管理，通常作为某一类资源的管理入口。 |
+| Holder | IdHolder QueryHolder InstructionHolder | 表示持有某个或者某类对象的引用，并可以对其进行统一管理。多见于不好回收的内存统一处理，或者一些全局集合或资源容器的缓存。全闪全局 Id 分配器中有使用。 |
+| Factory | SessionFactory ScriptEngineFactory LiveCaptureFactory | 工厂模式的命名，耳熟能详。尤其是 Spring 中，多不胜数。 |
+| Provider | AccountFeatureProvider CollatorProvider | Provider = Strategy + Factory Method 。它更高级一些，把策略模式和方法工厂揉在了一块，让人用起来很顺手。 Provider 一般是接口或者抽象类，以便能够完成子实现。 |
+| Registrar | ImportServiceRegistrar IKryoRegistrar PipelineOptionsRegistrar | 注册并管理一系列资源 |
+| Engine | JobEngine AlarmEngine ScriptEngine | 一般是核心模块，用来处理一类功能。引擎是个非常高级的名词，一般的类是没有资格用它的。全闪中使用了 JOBEngine 、 AlarmEngine |
+| Service | IntegratorServiceImpl ISelectionService PersistenceService | 某个服务。太简单。范围太广，不要滥用。 全闪中 biz 层的业务使用 |
+| Task | AlarmTask FutureTask ForkJoinTask | 某个任务。通常是个 runnable |
+
+
+**传播类命名**
+
+为了完成一些统计类或者全局类的功能，有些参数需要一传到底。传播类的对象就可以通过统一封装的方式进行传递，并在合适的地方进行拷贝或者更新。
+
+| 后缀 | 示例 | 说明 |
+|---|---|---|
+| Context | ApplicationContext ServletContext AlarmContext | 是一个访问全局信息的类，通过它可以访问资源和相关信息。或者，如果你的程序执行，有一些变量，需要从函数执行的入口开始，一直传到大量子函数执行完毕之后。这些变量或者集合，如果以参数的形式传递，将会让代码变得冗长无比。这个时候，你就可以把变量统一塞到 Context 里面，以单个对象的形式进行传递。全闪中告警模块 AlarmContext 使用了。 |
+| Propagator | TextMapPropagator FilePropagator TransactionPropagator | 传播，繁殖。用来将 context 中传递的值进行复制，添加，清除，重置，检索，恢复等动作。通常，它会提供一个叫做 propagate 的方法，实现真正的变量管理。 |
+
+
+**回调类命名**
+
+| 后缀 | 示例 | 说明 |
+|---|---|---|
+| Handler | ChannelHandler | Handler 通常表示持有真正消息处理逻辑的对象，它是有状态的；全闪项目中使用的比较普遍。 |
+| Callback | SuccessCallback | Callback 通常是一个接口，用于响应某类消息，进行后续处理。全闪中 NAL 模块使用了。 |
+| Trigger | CronTrigger | Tigger 触发器代表某类事件的处理，属于 Handler ，通常不会出现在类的命名中； |
+| Listener | EventListener | Listener 的应用更加局限，通常在观察者模式中用来表示特定的含义。全闪中 NAL 模块使用了，还有其他模块也有使用。 |
+| Aware | ApplicationContextAware ApplicationStartupAware ApplicationEventPublisherAware | Aware 就是感知的意思，一般以该单词结尾的类，都实现了 Aware 接口。拿 spring 来说， Aware 的目的是为了让 bean 获取 spring 容器的服务。具体回调方法由子类实现，比如 ApplicationContextAware 。它有点回调的意思。全闪中 NAL 模块使用了。 |
+
+
+**监控类命名**
+
+| 后缀 | 示例 | 说明 |
+|---|---|---|
+| Metric | TimelineMetric HistogramMetric | 表示监控数据。不要用 Monitor 了，比较丑。 |
+| Estimator | ConditionalDensityEstimator FixedFrameRateEstimator NestableLoadProfileEstimator | 估计，统计。用于计算某一类统计数值的计算器。 |
+| Accumulator | AbstractAccumulator StatsAccumulator TopFrequencyAccumulator | 累加器的意思。用来缓存累加的中间计算结果，并提供读取通道。 |
+| Tracker | VelocityTracker RocketTracker MediaTracker | 一般用于记录日志或者监控值，通常用于 apm 中。 |
+
+
+**过滤检测类命名**
+
+程序收到的事件和信息是非常多的，有些是合法的，有些需要过滤扔掉。根据不同的使用范围和功能性差别，过滤操作也有多种形式。在框架类代码中发现大量这样的名词。
+
+| 后缀 | 示例 | 说明 |
+|---|---|---|
+| Pipeline Chain | ChildPipeline DefaultResourceTransformerChain | 一般用在责任链模式中。 Netty ， Spring MVC ， Tomcat 等都有大量应用。通过将某个处理过程加入到责任链的某个位置中，就可以接收前面处理过程的结果，强制添加或者改变某些功能。全闪中告警模块使用了责任链 Chain 。 |
+| Filter | FilenameFilter AfterFirstEventTimeFilter ScanFilter | 过滤器，用来筛选某些满足条件的数据集，或者在满足某些条件的时候执行一部分逻辑。如果和责任链连接起来，则通常能够实现多级的过滤。 |
+| Interceptor | HttpRequestInterceptor | 拦截器，其实和 Filter 差不多。不过在 Tomcat 中， Interceptor 可以拿到 controller 对象，但 filter 不行。拦截器是被包裹在过滤器中。 |
+| Evaluator | ScriptEvaluator SubtractionExpressionEvaluator StreamEvaluator | 英文里是评估器的意思。可用于判断某些条件是否成立，一般内部方法 evaluate 会返回 bool 类型。比如你传递进去一个非常复杂的对象，或者字符串，进行正确与否的判断。 |
+| Detector | FileHandlerReloadingDetector TransformGestureDetector ScaleGestureDetector | 探测器。用来管理一系列探测性事件，并在发生的时候能够进行捕获和响应。 |
+
+
+**结构类命名**
+
+除了基本的数据结构，如数组、链表、队列、栈等，其他更高一层的常见抽象类，能够大量减少大家的交流，并能封装常见的变化。
+
+| 后缀 | 示例 | 说明 |
+|---|---|---|
+| Cache | LoadingCache LocalCache | 缓存 |
+| Buffer | ByteBuffer DirectByteBuffer | buffer 是缓冲，不同于缓存，它一般用在数据写入阶段。 |
+| Wrapper | IsoBufferWrapper ResponseWrapper | 用来包装某个对象，做一些额外的处理，以便增加或者去掉某些功能。 |
+| Properties Param | PoolProperties AlarmParam | Properties 用来表示配置信息。 Param 一般是作为参数存在，对象生成的速度要快一些。 |
+| Batch | SavedObjectBatch BatchRequest | 某些可以批量执行的请求或者对象。 |
+| Limiter | RateLimiter TimeBasedLimiter | 限流器，使用漏桶算法或者令牌桶来完成平滑的限流。 |
+| Composite | DataComposite ScrolledComposite | 将相似的组件进行组合，并以相同的接口或者功能进行暴露 |
+| Aggregator | BigDecimalMaxAggregator PipelineAggregator TotalAggregator | 聚合器，可以做一些聚合计算。比如分库分表中的 sum ， max ， min 等聚合函数的汇集。 |
+
+
+**解析类命名**
+
+写代码要涉及到大量的字符串解析、日期解析、对象转换等等。根据语义和使用场合的区别，它们也分为多种。
+
+| 后缀 | 示例 | 说明 |
+|---|---|---|
+| Converter Resolver | DataSetToListConverter LayoutCommandLineConverter InitRefResolver MustacheViewResolver | 转换和解析。一般用于不同对象之间的格式转换，把一类对象转换成另一类。注意它们语义上的区别，一般特别复杂的转换或者有加载过程的需求，可以使用 Resolver 。 |
+| Parser | SQLParser JSONParser | 用来表示非常复杂的解析器，比如解析 DSL 。 |
+| Customizer | ContextCustomizer DeviceFieldCustomizer | 用来表示对某个对象进行特别的配置。由于这些配置过程特别的复杂，值得单独提取出来进行自定义设置。 |
+| Formatter | DateFormatter StringFormatter | 格式化类。主要用于字符串、数字或者日期的格式化处理工作。 |
+
+
+**设计模式类命名**
+
+| 后缀 | 示例 | 说明 |
+|---|---|---|
+| Strategy | RemoteAddressStrategy AppStrategy | 将抽象部分与它的实现部分分离，使它们都可以独立地变化。策略模式，相同接口，不同实现类，同一方法结果不同，实现策略不同。 |
+| Adapter | ExtendedPropertiesAdapter ArrayObjectAdapter CardGridCursorAdapter | 将一个类的接口转换为客户希望的另一个接口， Adapter 模式使得原本由于接口不兼容而不能一起工作的那些类一起工作。 不过，相对于传统的适配器进行 API 转接，如果你的某个 Handler 里面方法特别的多，可以使用 Adapter 实现一些默认的方法进行 0 适配。那么其他类使用的时候，只需要继承 Adapter ，然后重写他想要重写的方法就可以了。这也是 Adapter 的常见用法。 |
+| Delegate | LayoutlibDelegate FragmentDelegate | 代理或者委托模式。委托模式是将一件属于委托者做的事情，交给另外一个被委托者来处理。 |
+| Builder | JsonBuilder RequestBuilder | 将一个复杂对象的构建与它的表示分离，使得同样的构建过程可以创建不同的表示。 构建者模式的标准命名。比如 StringBuilder 。当然 StringBuffer 是个另类。这也说明了，规则是人定的，人也可以破坏。全闪 NAL 重试模块和 Id 生成器模块使用了该设计模式。 |
+| Template | JDBCTemplate TransactionTemplate | 模板方法类的命名。定义一个操作中的算法的骨架，而将一些步骤延迟到子类中。模板方法使得子类可以不改变一个算法的结构即可重定义该算法的某些特定步骤。 |
+| Proxy | SlowQueryProxy | 代理模式。为其他对象提供一种代理以控制对这个对象的访问。 |
+
+
+**其他**
+
+| 后缀 | 示例 | 说明 |
+|---|---|---|
+| Utils Helper | HttpUtils StringUtils CreationHelper | 都表示工具类， Util 一般是无状态的， Helper 以便需要创建实例才能使用。但 是一般没有使用 Tool 作为后缀的。 |
+| Invoker Invocation | MethodInvoker ConstructorInvocation | Invoker 是一类接口，通常会以反射或者触发的方式，执行一些具体的业务逻辑。通过抽象出 invoke 方法，可以在 invoke 执行之前对入参进行记录或者处理；在 invoke 执行之后对结果和异常进行处理，是 AOP 中常见的操作方式。 |
+| Initializer | MultiBackgroundInitialize ApplicationContextInitializer | 如果你的应用程序，需要经过大量的初始化操作才能启动，那就需要把它独立出来，专门处理初始化动作。 |
+| Feture Promise |   | 它们都是用在多线程之间的，进行数据传递。 Feture 相当于一个占位符，代表一个操作将来的结果。一般通过 get 可以直接阻塞得到结果，或者让它异步执行然后通过 callback 回调结果。 但如果回调中嵌入了回调呢？如果层次很深，就是回调地狱。 Java 中的 CompletableFuture 其实就是 Promise ，用来解决回调地狱问题。 Promise 是为了让代码变得优美而存在的。 |
+| Selector | CertSelector NodeSelector | 根据一系列条件，获得相应的同类资源。它比较像 Factory ，但只处理单项资源。 |
+| Reporter | ExtentHtmlReporter MetricReporter | 用来汇报某些执行结果。 |
+| Constants | BizConstants | 一般用于常量列表。 |
+| Accessor | ComponentAccessor StompHeaderAccessor | 封装了一系列 get 和 set 方法的类。像 lombok 就有 Accessors 注解，生成这些方法。但 Accessor 类一般是要通过计算来完成 get 和 set ，而不是直接操作变量。这适合比较复杂的对象存取服务。 |
+| Generator | CodeGenerator CipherKeyGenerator | 生成器，一般用于生成代码，生成 id 等。 |
+
+
+MySQL 规范
+
+建表规范
+
+表达是与否概念的字段，必须使用 is_xxx 的方式命名，数据类型是 unsigned tinyint （ 1 表示是， 0 表示否）。注意 NPE 问题。
+
+表名、字段名必须使用小写字母或数字，禁止出现数字开头，禁止两个下划线中间只出现数字。数据库字段名的修改代价很大，因为无法进行预发布，所以字段名称需要慎重考虑。
+
+表名不使用复数名词。
+
+禁用保留字，如 desc 、 range 、 match 、 delayed 等，请参考 MySQL 官方保留字
+
+主键索引名为 pk_ 字段名；唯一索引名为 uk_ 字段名；普通索引名则为 idx_ 字段名
+
+小数类型为 decimal ，禁止使用 float 和 double 。
+
+如果存储的字符串长度几乎相等，使用 char 定长字符串类型。
+
+varchar 是可变长字符串，不预先分配存储空间，长度不要超过 5000 ，如果存储长度 大于此值，定义字段类型为 text ，独立出来一张表，用主键来对应，避免影响其它字段索引效 率。
+
+表必备三字段： id, create_time, update_time 。
+
+说明：其中 id 必为主键，类型为 bigint unsigned 、单表时自增、步长为 1 。 create_time, update_time 的类型均为 datetime 类型，前者表示主动式创建，后者表示被动式更新。
+
+状态位：按照 xxx_status [tinyint 类型 ], 状态字段必须加注释说明每个值代表含义
+
+索引规范
+
+业务上具有唯一特性的字段，即使是多个字段的组合，也必须建成唯一索引。
+
+在 varchar 字段上建立索引时，必须指定索引长度，没必要对全字段建立索引，根据实际文本区分度决定索引长度可。
+
+如果有 order by 的场景，请注意利用索引的有序性。 order by 最后的字段是组合索引的一部分，并且放在索引组合顺序的最后，避免出现 file_sort 的情况，影响查询性能。
+
+利用覆盖索引来进行查询操作，避免回表。
+
+利用延迟关联或者子查询优化超多分页场景
+
+正例：先快速定位需要获取的 id 段，然后再关联： SELECT a.* FROM 表 1 a, (select id from 表 1 where 条件 LIMIT 100000,20 ) b where a.id=b.id 。
+
+SQL 性能优化的目标：至少要达到 range 级别，要求是 ref 级别，如果可以是 consts 最好。
+
+建组合索引的时候，区分度最高的在最左边。
+
+防止因字段类型不同造成的隐式转换，导致索引失效。
+
+常用变量缩写表
+
+| 序号 | 完整单词 | 缩写 | 中文名称 |
+|---|---|---|---|
+|   | address | addr | 地址 |
+|   | argument | arg | 参数 |
+|   | array | arr | 数组 |
+|   | application | app | 应用 |
+|   | ascend | asc | 顺序 |
+|   | asynchronize | async | 异步 |
+|   | average | avg | 平均 |
+|   | buffer | buf | 缓冲区 |
+|   | business | biz | 业务 |
+|   | collection | coll | 集合 / 采集 |
+|   | config/configuration | cfg/conf | 配置 |
+|   | context | ctxt | 上下文 |
+|   | current | curr | 当前 |
+|   | class | clazz | 类 |
+|   | command | cmd | 命令 |
+|   | common | comm | 公共 |
+|   | convert | conv | 转换 |
+|   | condition | cond | 条件 |
+|   | device | dev | 设备 |
+|   | descend | desc | 降序 |
+|   | divide | div | 除 |
+|   | document | doc | 文档 |
+|   | destination | dest | 目标 / 目的地 |
+|   | generate | gen | 生成 |
+|   | error | err | 错误 |
+|   | increment | incr | 增长 |
+|   | implement | impl | 实现 |
+|   | infomation | info | 信息 |
+|   | initialize | init | 初始化 |
+|   | image | img | 图片 |
+|   | length | len | 长度 |
+|   | maximun | max | 最大 |
+|   | minimum | mini | 最小 |
+|   | message | msg | 消息 |
+|   | multiply | multi | 多个 |
+|   | number | num | 数 |
+|   | module | mdl | 模块 |
+|   | object | obj | 对象 |
+|   | password | psw | 密码 |
+|   | position | pos | 位置 |
+|   | previous | prev | 先前的 |
+|   | parameter | param | 参数 |
+|   | performance | perf | 性能 |
+|   | permission | perm | 权限 |
+|   | string | str | 字符串 |
+|   | sequence | seq | 序列 |
+|   | synchronize | sync | 同步 |
+|   | source | src | 资源 / 来源 |
+|   | subtract | sub | 减 |
+|   | temporary | temp | 临时 |
+|   | transport | trans | 传输 |
+
+
+常用专有名词缩写表
+
+（业务中请使用缩写，没有缩写再使用全称）
+
+| 序号 | 完整单词 | 缩写 | 中文名称 |
+|---|---|---|---|
+|   | controller | ctrl | 控制器 |
+|   | starBox | - | 控制框 |
+|   | diskBox | - | 普通硬盘框 |
+|   | smartBox | - | 智能硬盘框 |
+|   | enclosure | encl | 盘框 ( 普通框和智能框的统称 ) |
+|   | diskGrop | dg | 盘组 ( 磁盘分组 ) |
+|   | physicalDisk | disk | 物理盘 |
+|   | virtualDisk | vd | 虚拟盘 / 逻辑盘 |
+|   | consistencyCheck | cc | 一致性检查 |
+|   | patrolRead | pr | 巡读 |
+|   | predictive DataMigration | pdm | 预拷贝 ( 预迁移 ) |
+|   | storagePool | storPool | 存储池 |
+|   | hardware | hw | 硬件 |
+|   | firmware | fw | 固件 |
+|   | serialNumber | sn | 序列号 |
+|   | Pcie Switch | psw | Switch 卡 |
+|   | lun | - | Lun |
+|   | blockSnap | - | 快照 |
+|   | snapStrategy | snapStrgy | 快照策略 |
+|   | blockClone | - | 克隆 |
+|   | consistencyGroup | consistGroup | 一致性组 |
+|   | initiator | ini | 启动器 |
+|   | target | tgt | 前端协议进程 |
+|   | interface | iface | 端口 |
+|   | failoverGroup | - | 漂移组 ( 端口故障接管组 ) |
+|   | failback | - | 回飘 |
+|   | takeover | - | 接管 |
+|   | takeback | - | 回收 |
+|   | migrate | - | 迁移 |
+|   | host | - | 主机 |
+|   | hostGroup | - | 主机组 |
+|   | lunMap | - | 映射 |
+|   | lif | - | Lif |
+|   | lifGroup | - | Lif 组 |
+|   | qos | - | Qos |
+|   | cascadeModule | cascadeMdl | 级联模块 |
+|   | fanGroup | - | 风扇组 |
+|   | power | - | 电源 |
+|   | bbu | - | BBU 电池 |
+|   | manageModule | manageMdl | 管理模块 |
+|   | ioModule | ioMdl | IO 模块 |
+|   | subrack | - | 机框 |
+|   | memory | mem | 内存 |
+|   | bmc | - | BMC |
+|   | bios | - | BIOS |
+|   | m2Disk | - | M.2 盘 |
+|   | CLan | - | C 网 |
+|   | HLan | - | H 网 |
+|   | FLan | - | F 网 |
+|   | os | - | 系统 |
+|   | rocePort | - | RoCE 端口 |
+|   | fcPort | - | FC 端口 |
+|   | ethPort | - | 以太网端口 |
+|   | managePort | - | 管理端口 |
+|   | operationPort | - | 运维端口 |
+|   | serialPort | - | 串口 |
+|   |   |   |   |
+
+
+常用中英文对照
+
+| 序号 | 单词 | 中文名称 |
+|---|---|---|
+|   | fault | 故障 ( 盘、存储池等健康状态使用这个标识 ) |
+|   | optimal | 正常、健康 ( 盘、存储池等健康状态使用这个标识 ) |
+|   | subhealthy | 亚健康 |
+|   | degrade | 降级 ( 盘、存储池等健康状态使用这个标识 ) |
+|   | normal | 正常 ( 盘的内部状态使用 ) |
+|   | offline | 离线 |
+|   | online | 在线 |
+|   | warn | 警告 |
+|   | serious | 严重 |
+|   | fatal | 致命 |
+|   | rebuild | 重建 ( 重构 ) |
+|   | missing | 失联 ( 盘拔出或盘不在位 ) |
+|   | failed | 故障 ( 多用于内部状态标识，比如盘故障 ) |
+|   | foreign | 外部盘 |
+|   | hotspare | 热备 |
+|   | model | 型号 |
+|   | locate | 点灯 ( 定位 ) |
+
+
+

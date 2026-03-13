@@ -1,0 +1,32 @@
+2026-03-13 12:01:41 [main] INFO  c.e.grabber.TicketGrabberApplication - Starting TicketGrabberApplication v1.0.0 using Java 24.0.2 with PID 32808 (D:\02.Code\909Code\spring-demo\ticket-grabber\target\ticket-grabber-1.0.0.jar started by FanYu in D:\02.Code\909Code\spring-demo\ticket-grabber)
+2026-03-13 12:01:41 [main] DEBUG c.e.grabber.TicketGrabberApplication - Running with Spring Boot v3.1.12, Spring v6.0.21
+2026-03-13 12:01:41 [main] INFO  c.e.grabber.TicketGrabberApplication - No active profile set, falling back to 1 default profile: "default"
+2026-03-13 12:01:43 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port(s): 8081 (http)
+2026-03-13 12:01:43 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-03-13 12:01:43 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.24]
+2026-03-13 12:01:43 [main] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-03-13 12:01:43 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1636 ms
+2026-03-13 12:01:43 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-03-13 12:01:43 [main] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:grabber_db user=SA
+2026-03-13 12:01:43 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-03-13 12:01:43 [main] INFO  o.s.b.a.h.H2ConsoleAutoConfiguration - H2 console available at '/h2-console'. Database available at 'jdbc:h2:mem:grabber_db'
+2026-03-13 12:01:44 [main] INFO  c.e.grabber.config.WebDriverConfig - Initializing WebDriver for browser: chrome
+2026-03-13 12:01:45 [main] INFO  i.g.bonigarcia.wdm.WebDriverManager - Using chromedriver 145.0.7632.117 (resolved driver for Chrome 145)
+2026-03-13 12:01:45 [main] INFO  i.g.bonigarcia.wdm.WebDriverManager - Exporting webdriver.chrome.driver as C:\Users\FanYu\.cache\selenium\chromedriver\win64\145.0.7632.117\chromedriver.exe
+2026-03-13 12:01:46 [main] WARN  o.o.s.devtools.CdpVersionFinder - Unable to find CDP implementation matching 145
+2026-03-13 12:01:46 [main] WARN  o.o.selenium.chromium.ChromiumDriver - Unable to find version of CDP to use for 145.0.7632.162. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.15.0` where the version ("v86") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.
+2026-03-13 12:01:46 [main] INFO  c.e.grabber.config.WebDriverConfig - Initializing WebDriver for browser: chrome
+2026-03-13 12:01:46 [main] INFO  i.g.bonigarcia.wdm.WebDriverManager - Using chromedriver 145.0.7632.117 (resolved driver for Chrome 145)
+2026-03-13 12:01:46 [main] INFO  i.g.bonigarcia.wdm.WebDriverManager - Exporting webdriver.chrome.driver as C:\Users\FanYu\.cache\selenium\chromedriver\win64\145.0.7632.117\chromedriver.exe
+2026-03-13 12:01:47 [main] WARN  o.o.s.devtools.CdpVersionFinder - Unable to find CDP implementation matching 145
+2026-03-13 12:01:47 [main] WARN  o.o.selenium.chromium.ChromiumDriver - Unable to find version of CDP to use for 145.0.7632.162. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.15.0` where the version ("v86") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.
+2026-03-13 12:01:47 [main] INFO  c.e.grabber.config.WebDriverConfig - Initializing WebDriver for browser: chrome
+2026-03-13 12:01:47 [main] INFO  i.g.bonigarcia.wdm.WebDriverManager - Using chromedriver 145.0.7632.117 (resolved driver for Chrome 145)
+2026-03-13 12:01:47 [main] INFO  i.g.bonigarcia.wdm.WebDriverManager - Exporting webdriver.chrome.driver as C:\Users\FanYu\.cache\selenium\chromedriver\win64\145.0.7632.117\chromedriver.exe
+2026-03-13 12:01:48 [main] WARN  o.o.s.devtools.CdpVersionFinder - Unable to find CDP implementation matching 145
+2026-03-13 12:01:48 [main] WARN  o.o.selenium.chromium.ChromiumDriver - Unable to find version of CDP to use for 145.0.7632.162. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.15.0` where the version ("v86") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.
+2026-03-13 12:01:48 [main] INFO  c.e.grabber.config.ThreadPoolConfig - Initializing Grabber ThreadPool: coreSize=5, maxSize=20, queueCapacity=100
+2026-03-13 12:01:48 [main] INFO  o.s.b.a.w.s.WelcomePageHandlerMapping - Adding welcome page: class path resource [static/index.html]
+2026-03-13 12:01:48 [main] INFO  o.s.b.a.e.web.EndpointLinksResolver - Exposing 3 endpoint(s) beneath base path '/actuator'
+2026-03-13 12:01:48 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port(s): 8081 (http) with context path ''
+2026-03-13 12:01:48 [main] INFO  c.e.grabber.TicketGrabberApplication - Started TicketGrabberApplication in 7.927 seconds (process running for 8.422)
